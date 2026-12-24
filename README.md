@@ -36,7 +36,9 @@ Then connect each tool you use.
 | Codex | `~/.codex/AGENTS.md` | Copy `AGENTS.md` there, and copy it again after each change. |
 
 To check that it worked, start a new session in another project and ask the agent which rules it loaded.\
-These setup steps have not been tested yet.
+These setup steps were tested on Windows on 2026-12-23:\
+Claude Code 2.1.353 loaded all 21 rules.\
+Codex 0.179.0 loaded all 21 rules.
 
 ## The rules
 
