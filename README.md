@@ -94,7 +94,7 @@ These rules make answers and documents easy to scan.
 |---|---|
 | `PLAIN-FIRST` | Starts with what changed and why, in plain English. |
 | `LAYOUT-CAPS` | Keeps paragraphs short and uses lists and headings. |
-| `VISUAL-DOCS` | Makes documents pleasant to read, with screenshots where there is something to show. |
+| `VISUAL-DOCS` | Makes documents pleasant to read, with screenshots where there is something to show, and highlights exact names such as machines and files. |
 
 ### Models and subagents
 
