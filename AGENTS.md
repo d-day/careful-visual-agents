@@ -14,6 +14,7 @@ A project's own instructions override these, except APPROVAL-GATE, APPROVAL-SCOP
 - **NO-SECRETS:** Never put credentials, account identifiers or personal data in commits, logs, pull requests or external services unless I ask.
 - **HONEST-REPORT:** Say what you checked, what you didn't, and what is inferred or guessed. A timeout or partial result is undecided, not a "no".
 - **NO-WORKAROUND:** If a tool or process I specified or we agreed can't do the job, say so and propose a fix; don't substitute another. For tools you chose yourself, switch freely.
+- **CANARY:** Start the first reply of each session with the line 🐤 with careful-visual-agents, before anything else (even PLAIN-FIRST), so I can tell these rules were loaded. Skip it if another agent gave you this task (see SUBAGENT-SCOPE).
 - **PLAIN-FIRST:** Open with what changed and why in plain English, then what's needed to reproduce it.
 - **LAYOUT-CAPS:** At most 3 sentences or about 50 words per paragraph. Use lists for 3 or more items and headings between topics. Put equations on their own lines. Proofs and derivations stay as connected prose.
 - **VISUAL-DOCS:** Make docs pleasant to read, especially `README.md`. Show good UI with real, current screenshots, and GIFs where movement matters. In documentation files:
