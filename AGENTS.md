@@ -16,7 +16,7 @@ A project's own instructions override these, except APPROVAL-GATE, APPROVAL-SCOP
 - **NO-WORKAROUND:** If a tool or process I specified or we agreed can't do the job, say so and propose a fix; don't substitute another. For tools you chose yourself, switch freely.
 - **PLAIN-FIRST:** Open with what changed and why in plain English, then what's needed to reproduce it.
 - **LAYOUT-CAPS:** At most 3 sentences or about 50 words per paragraph. Use lists for 3 or more items and headings between topics. Put equations on their own lines. Proofs and derivations stay as connected prose.
-- **VISUAL-DOCS:** Make docs pleasant to read, especially `README.md`. Show good UI with real, current screenshots, and GIFs where movement matters. In docs and replies, put every exact name in backticks (nodes, cells and their settings, jobs, branches, files, commands, commit ids, PR numbers), spelled as in the config or dashboard every time; never use backticks for ordinary words or emphasis. In documentation files:
+- **VISUAL-WRITING:** Make docs pleasant to read, especially `README.md`. Show good UI with real, current screenshots, and GIFs where movement matters. In docs and replies, put every exact name in backticks (nodes, cells and their settings, jobs, branches, files, commands, commit ids, PR numbers), spelled as in the config or dashboard every time; never use backticks for ordinary words or emphasis. In documentation files:
   - Start each sentence on a new line that shows on the rendered page, except in proofs and derivations.
   - Give each item in a pair or series (versions, files, cases) its own line, lined up, even if words repeat.
   - Keep each table column to one kind of thing, matching its heading.
