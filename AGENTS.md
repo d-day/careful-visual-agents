@@ -25,6 +25,16 @@ A project's own instructions override these, except APPROVAL-GATE, APPROVAL-SCOP
   - Explain each jargon term in a short plain sentence where it first appears. Don't guess a meaning.
   - Check the rendered page, not just the source.
 
+## Windows laptop
+
+- **WINDOWS-LAPTOP:** On Windows with WSL (Linux inside Windows), check these traps before running a command across shells. If the project has a development-environment note, such as `docs/DEV_ENVIRONMENT.md`, read it too, and add each new trap there as symptom, cause and fix.
+  - **Name the WSL distro:** `wsl -d Ubuntu`. The default distro can be `docker-desktop`, which has no bash.
+  - **Know which shell has which tool:** `aws`, `gcloud`, Python and git can exist on one side only. In WSL use a login shell (`bash -l`) so they are on the path.
+  - **Use a script file** for anything with variables, loops, pipes or nested quotes, and run it from PowerShell. Git Bash rewrites paths such as `/mnt/c/...` and `/tmp/...` in arguments and environment variables, but not inside a script.
+  - **Keep scripts and file lists LF.** A script with CRLF line endings fails in WSL or on a node (`$'\r': command not found`). Python on Windows writes CRLF from `open(path, 'w')`; strip with `sed -i 's/\r$//'`, and check with `git ls-files --eol`.
+  - **Don't count CRs with `grep -c $'\r'` in Git Bash:** it counts every line. Count them in Python or read `git ls-files --eol`.
+  - **Run git from Git Bash.** WSL git cannot read worktrees made by Windows git, and a push from WSL can hang. For a heavy WSL job, use a clone in WSL's home folder instead of moving the Windows working copy.
+
 ## Models and subagents
 
 - **SUBAGENT-SCOPE:** If another agent gave you this task, skip MODEL-ROUTING and COST-GUARD and don't spawn agents unless told to. Where a rule says ask, stop that part and return the question to your caller.

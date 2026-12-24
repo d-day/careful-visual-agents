@@ -38,7 +38,8 @@ Then connect each tool you use.
 To check that it worked, start a new session in another project and ask the agent which rules it loaded.\
 These setup steps were tested on Windows on 2026-12-23:\
 Claude Code 2.1.353 loaded all 21 rules.\
-Codex 0.179.0 loaded all 21 rules.
+Codex 0.179.0 loaded all 21 rules.\
+The `WINDOWS-LAPTOP` rule was added afterwards and that test has not been repeated.
 
 ## The rules
 
@@ -95,6 +96,15 @@ These rules make answers and documents easy to scan.
 | `PLAIN-FIRST` | Starts with what changed and why, in plain English. |
 | `LAYOUT-CAPS` | Keeps paragraphs short and uses lists and headings. |
 | `VISUAL-DOCS` | Makes documents pleasant to read, with screenshots where there is something to show. |
+
+### Windows laptop
+
+This rule saves time on Windows, where two shells and two kinds of line ending cause the same mistakes again and again.\
+WSL is Linux running inside Windows.
+
+| Rule | What the agent does |
+|---|---|
+| `WINDOWS-LAPTOP` | Checks the known Windows and WSL traps (which shell, quoting, line endings, git) before running commands. |
 
 ### Models and subagents
 
