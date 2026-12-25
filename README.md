@@ -99,6 +99,7 @@ These rules make answers and documents easy to scan.
 | `CANARY` | Opens each session with "🐤 with careful-visual-agents", so you can see the rules were loaded. |
 | `PLAIN-FIRST` | Starts with what changed and why, in plain English. |
 | `LAYOUT-CAPS` | Keeps paragraphs short and uses lists and headings. |
+| `STRUCTURED` | Lines up similar items on separate lines and prefers blocky structure over prose. |
 | `VISUAL-WRITING` | Highlights exact names such as machines and files, and follows [`WRITING.md`](WRITING.md) when it writes documents. |
 
 ### Models and subagents
