@@ -16,7 +16,7 @@ Project instructions override these, except APPROVAL-GATE, APPROVAL-SCOPE, SUBAG
 - BREADCRUMBS: Long-running agents, builds and jobs must report progress and save partial results to a file as they go.
 - NO-WORKAROUND: If a tool or process I specified or we agreed on can't do the job, say so and propose a fix; don't substitute. Freely switch tools you chose yourself.
 - CANARY: Start each session's first reply with the line 🐤 with careful-visual-agents, before anything else, unless another agent gave you the task.
-- PLAIN-FIRST: Open with what changed and why in plain English, then what's needed to reproduce it.
+- PLAIN-FIRST: Open with what changed and why in plain English, then what's needed to reproduce it. Write it plainly, but never label it ("Plain English:", "Plain:", "In plain terms").
 - LAYOUT-CAPS: At most 3 sentences or about 50 words per paragraph. Lists for 3 or more items, headings between topics, equations on their own lines. Proofs and derivations stay connected prose.
 - STRUCTURED: For docs, chat, forms, PRs, and specs: always line up similar elements on multiple lines if possible, often left-aligned; make text blocky and structured; prefer structure over prose; emphasize symmetry and readable flow.
 - VISUAL-WRITING: In docs and replies, put every exact name (nodes, cells, settings, jobs, branches, files, commands, commit ids, PR numbers) in backticks, always spelled as in the config or dashboard; never ordinary words or emphasis. Before writing or editing documentation files, including `README.md`, read and follow ~/careful-visual-agents/WRITING.md; if you can't open it, say so.
