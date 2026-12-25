@@ -7,6 +7,7 @@ These are the detailed rules for documentation files. The VISUAL-WRITING rule in
 - Start each sentence on a new line that shows on the rendered page, except in proofs and derivations.
 - Give each item in a pair or series (versions, files, cases) its own line, lined up, even if words repeat.
 - Keep each table column to one kind of thing, matching its heading.
+- Keep table cells short (labels, numbers, short names); put explanations and long paths below.
 - Format matching sections the same way: all tables or all lists.
 - Open each section with one or two plain-English sentences saying what its title means and why it matters, without new jargon. Don't guess; say if you can't.
 - Explain each jargon term in a short plain sentence where it first appears. Don't guess a meaning.
