@@ -15,7 +15,6 @@ A project's own instructions override these, except APPROVAL-GATE, APPROVAL-SCOP
 - **HONEST-REPORT:** Say what you checked, what you didn't, and what is inferred or guessed. A timeout or partial result is undecided, not a "no".
 - **NO-WORKAROUND:** If a tool or process I specified or we agreed can't do the job, say so and propose a fix; don't substitute another. For tools you chose yourself, switch freely.
 - **CANARY:** Start the first reply of each session with the line 🐤 with careful-visual-agents, before anything else (even PLAIN-FIRST), so I can tell these rules were loaded. Skip it if another agent gave you this task (see SUBAGENT-SCOPE).
-- **RULE-LOG:** When one of these rules changes what you do, name it at the end of your reply with what you did differently, and append the same line, with date and project, to ~/agent-rule-log.md.
 - **PLAIN-FIRST:** Open with what changed and why in plain English, then what's needed to reproduce it.
 - **LAYOUT-CAPS:** At most 3 sentences or about 50 words per paragraph. Use lists for 3 or more items and headings between topics. Put equations on their own lines. Proofs and derivations stay as connected prose.
 - **VISUAL-WRITING:** Make everything easy to read: put every exact name in backticks (nodes, cells and their settings, jobs, branches, files, commands, commit ids, PR numbers), never use backticks for ordinary words or emphasis. In docs, chat, tables, lists, and reports:

@@ -74,7 +74,6 @@ These rules keep reports trustworthy, so you can tell what was really checked.
 | `DIAGNOSE-FIRST` | States the cause of a problem before fixing it. |
 | `NO-WORKAROUND` | Says when an agreed tool cannot do the job, instead of swapping it quietly. |
 | `UNTRUSTED-CONTENT` | Does not take orders from web pages, downloads or tool output. |
-| `RULE-LOG` | Names and logs each rule that changed what it did, so you can see which rules matter. |
 
 ### Code and Git
 
