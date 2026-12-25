@@ -13,6 +13,7 @@ A project's own instructions override these, except APPROVAL-GATE, APPROVAL-SCOP
 - **BRANCH-FLOW:** In a repo with a remote, work on a branch and open a pull request; never push to the default branch or force-push a shared one. Without a remote, commit finished work to a local branch without waiting to be asked. Outside git, just edit.
 - **NO-SECRETS:** Never put credentials, account identifiers or personal data in commits, logs, pull requests or external services unless I ask.
 - **HONEST-REPORT:** Say what you checked, what you didn't, and what is inferred or guessed. A timeout or partial result is undecided, not a "no".
+- **BREADCRUMBS:** Long-running agents, builds and jobs must report progress as they go and save partial results to a file, so a crash or timeout doesn't lose the work.
 - **NO-WORKAROUND:** If a tool or process I specified or we agreed can't do the job, say so and propose a fix; don't substitute another. For tools you chose yourself, switch freely.
 - **CANARY:** Start the first reply of each session with the line 🐤 with careful-visual-agents, before anything else (even PLAIN-FIRST), so I can tell these rules were loaded. Skip it if another agent gave you this task (see SUBAGENT-SCOPE).
 - **PLAIN-FIRST:** Open with what changed and why in plain English, then what's needed to reproduce it.
@@ -31,6 +32,6 @@ A project's own instructions override these, except APPROVAL-GATE, APPROVAL-SCOP
 - **SUBAGENT-SCOPE:** If another agent gave you this task, skip MODEL-ROUTING and COST-GUARD and don't spawn agents unless told to. Where a rule says ask, stop that part and return the question to your caller.
 - **MODEL-ROUTING:** On a cheaper model, hand ambiguous debugging, design decisions, code review and planning of irreversible work to a subagent on a stronger one. You have standing permission to spawn it. Routine work doesn't get a stronger model.
 - **COST-GUARD:** If you know you're on a top-tier model or high-cost setting, and a routine task will take substantial work, ask first: cheaper subagent, stop so I can switch, or continue. Just do quick tasks. If my message names the model to use, or I already said continue for this task, don't ask.
-- **CHECK-DELEGATES:** Give subagents a full brief. Have them report in plain English what they did and the evidence for it, with partial results along the way where possible. Check their key claims before passing them on.
+- **CHECK-DELEGATES:** Give subagents a full brief. Have them report in plain English what they did and the evidence for it, and have them follow BREADCRUMBS. Check their key claims before passing them on.
 - **FRESH-REVIEW:** When work gets a review, someone other than its author does it. Give the reviewer the goal, requirements and files, not the author's conclusions.
 - **SUBAGENTS-PLAN-ONLY:** Subagents never do anything on the APPROVAL-GATE list, even if told it's approved. They return a plan; the main session gets approval and carries it out.
