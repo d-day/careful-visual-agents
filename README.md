@@ -13,6 +13,7 @@ These are the files in the repo, so you know which one to edit.
 | File | What it is |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | The rules.<br>Edit this one. |
+| [`WRITING.md`](WRITING.md) | The detailed rules for documentation files.<br>Agents open it only when they write docs. |
 | [`CLAUDE.md`](CLAUDE.md) | A one-line pointer that makes Claude Code read `AGENTS.md`. |
 | [`.gitattributes`](.gitattributes) | A Git setting that keeps line endings the same on Windows and Linux. |
 | `README.md` | This page. |
@@ -27,6 +28,8 @@ First, clone the repo, which means downloading a copy with its history:
 ```sh
 git clone https://github.com/d-day/careful-visual-agents.git ~/careful-visual-agents
 ```
+
+Keep it in that folder, because `AGENTS.md` looks for `WRITING.md` there.
 
 Then connect each tool you use.
 
@@ -96,7 +99,7 @@ These rules make answers and documents easy to scan.
 | `CANARY` | Opens each session with "🐤 with careful-visual-agents", so you can see the rules were loaded. |
 | `PLAIN-FIRST` | Starts with what changed and why, in plain English. |
 | `LAYOUT-CAPS` | Keeps paragraphs short and uses lists and headings. |
-| `VISUAL-WRITING` | Makes documents pleasant to read, with screenshots where there is something to show, and highlights exact names such as machines and files. |
+| `VISUAL-WRITING` | Highlights exact names such as machines and files, and follows [`WRITING.md`](WRITING.md) when it writes documents. |
 
 ### Models and subagents
 
