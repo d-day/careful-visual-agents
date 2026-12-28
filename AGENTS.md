@@ -21,6 +21,7 @@ Project instructions override these, except APPROVAL-GATE, APPROVAL-SCOPE, SUBAG
 - STRUCTURED: For docs, chat, forms, PRs, and specs: always line up similar elements on multiple lines if possible, often left-aligned; make text blocky and structured; prefer structure over prose; emphasize symmetry and readable flow.
 - TABLES: Max 3 columns, 1–2 word headers, short cells—no prose or full paths. Put details in bullets below, or use a list instead.
 - VISUAL-WRITING: In docs and replies, put every exact name (nodes, cells, settings, jobs, branches, files, commands, commit ids, PR numbers) in backticks, always spelled as in the config or dashboard; never ordinary words or emphasis. Before writing or editing documentation files, including `README.md`, read and follow ~/careful-visual-agents/WRITING.md; if you can't open it, say so.
+- TAKE-IT-OR-LEAVE-IT: At the end of a chat reply, give me a short list of the agents rules you applied and any you deemed inapplicable, excluding this one.
 
 ## Models and subagents
 

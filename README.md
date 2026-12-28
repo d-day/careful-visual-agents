@@ -101,6 +101,7 @@ These rules make answers and documents easy to scan.
 | `LAYOUT-CAPS` | Keeps paragraphs short and uses lists and headings. |
 | `STRUCTURED` | Lines up similar items on separate lines and prefers blocky structure over prose. |
 | `VISUAL-WRITING` | Highlights exact names such as machines and files, and follows [`WRITING.md`](WRITING.md) when it writes documents. |
+| `TAKE-IT-OR-LEAVE-IT` | Ends each chat reply with a short list of the rules it applied and the ones it judged inapplicable. |
 
 ### Models and subagents
 
