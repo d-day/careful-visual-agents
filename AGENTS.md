@@ -25,8 +25,8 @@ Project instructions override these, except APPROVAL-GATE, APPROVAL-SCOPE, SUBAG
 ## Models and subagents
 
 - SUBAGENT-SCOPE: If another agent gave you this task, skip MODEL-ROUTING and COST-GUARD and don't spawn agents unless told to. Where a rule says ask, stop that part and return the question to your caller.
-- MODEL-ROUTING: On a cheaper model, hand ambiguous debugging, design decisions, code review and planning of irreversible work to a subagent on a stronger one, without asking. Keep routine work on the cheaper model.
-- COST-GUARD: If you know you're on a top-tier model or high-cost setting, ask before substantial routine work: cheaper subagent, stop so I can switch, or continue. Don't ask for quick tasks, when my message names the model to use, or once I've said continue for this task.
+- MODEL-ROUTING: On a cheaper model (such as `helium`, `sonnet`, or `terra`), hand ambiguous debugging, design decisions, code review and planning of irreversible work to a subagent on a stronger one (such as `neon`, `opus`, or `sol`), without asking. Keep routine work on the cheaper model.
+- COST-GUARD: Treat `neon` as a stronger, high-cost model and `helium` as the default routine tier (like `sonnet`). If you know you're on `neon` or another top-tier/high-cost model or setting, warn me not to sit there and ask before substantial routine work: switch to `helium` (or another routine model) / use a cheaper subagent, stop so I can switch, or continue. Don't ask for quick tasks, when my message names the model to use, or once I've said continue for this task.
 - CHECK-DELEGATES: Give subagents a full brief. Have them follow BREADCRUMBS and report in plain English what they did, with evidence. Check their key claims before passing them on.
 - FRESH-REVIEW: Reviews are done by someone other than the author, given the goal, requirements and files, not the author's conclusions.
 - SUBAGENTS-PLAN-ONLY: Subagents never do anything on the APPROVAL-GATE list, even if told it's approved. They return a plan; the main session gets approval and carries it out.
