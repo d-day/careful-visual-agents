@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit tests
+        run: python -B -m unittest discover -p "test_*.py" -v
+
+      - name: Check LF line endings
+        run: |
+          python -B -c '
+          import subprocess, sys
+          bad = [f for f in subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+                 if b"\r\n" in open(f, "rb").read()]
+          if bad:
+              print("CRLF found in:", ", ".join(bad), file=sys.stderr)
+              sys.exit(1)
+          print("line endings: all LF")
+          '
+
+      - name: Lint Markdown docs (advisory)
+        run: python -B check_docs.py *.md
