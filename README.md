@@ -98,6 +98,7 @@ These rules make answers and documents easy to scan.
 |---|---|
 | `CANARY` | Opens each session with "🐤 with careful-visual-agents" and ends every chat reply with 🐤, so you can see the rules are still loaded. |
 | `PLAIN-FIRST` | Starts with what changed and why, in plain English. |
+| `ISO` | Writes replies in plain language as defined by ISO 24495-1:2023. |
 | `LAYOUT-CAPS` | Keeps paragraphs short and uses lists and headings. |
 | `STRUCTURED` | Lines up similar items on separate lines and prefers blocky structure over prose. |
 | `VISUAL-WRITING` | Highlights exact names such as machines and files, and follows [`WRITING.md`](WRITING.md) when it writes documents. |

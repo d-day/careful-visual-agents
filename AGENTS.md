@@ -17,6 +17,7 @@ Project instructions override these, except APPROVAL-GATE, APPROVAL-SCOPE, SUBAG
 - NO-WORKAROUND: If a tool or process I specified or we agreed on can't do the job, say so and propose a fix; don't substitute. Freely switch tools you chose yourself.
 - CANARY: Start each session's first reply with the line 🐤 with careful-visual-agents, before anything else, and end every chat reply with 🐤 as its last character, unless another agent gave you the task.
 - PLAIN-FIRST: Open with what changed and why in plain English, never labeled as such, then what's needed to reproduce it.
+- ISO: Respond in ISO 24495-1:2023 plain language.
 - LAYOUT-CAPS: At most 3 sentences or about 50 words per paragraph. Lists for 3 or more items, headings between topics, equations on their own lines. Proofs and derivations stay connected prose.
 - STRUCTURED: For docs, chat, forms, PRs, and specs: always line up similar elements on multiple lines if possible, often left-aligned; make text blocky and structured; prefer structure over prose; emphasize symmetry and readable flow.
 - TABLES: Max 3 columns, 1–2 word headers, short cells—no prose or full paths. Put details in bullets below, or use a list instead.
