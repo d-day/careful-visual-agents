@@ -42,5 +42,5 @@ jobs:
           print("line endings: all LF")
           '
 
-      - name: Lint Markdown docs (advisory)
-        run: python -B check_docs.py *.md
+      - name: Lint Markdown docs
+        run: python -B check_docs.py --strict *.md
