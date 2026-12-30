@@ -60,6 +60,7 @@ These rules say when the agent must stop and check with you, so nothing risky ha
 - `APPROVAL-GATE`: asks before risky actions such as deploying, spending or deleting.
 - `APPROVAL-SCOPE`: treats your OK as covering only what you were shown.
 - `ONE-PURPOSE`: keeps each change to one purpose.
+- `POCKET-CARD`: keeps an approval card short enough for a phone screen, without hiding the text it is about.
 
 ### Honesty
 
@@ -94,14 +95,31 @@ These rules make answers and documents easy to scan.
 - `VISUAL-WRITING`: highlights exact names such as machines and files, and follows [`WRITING.md`](WRITING.md) when it writes documents.
 - `TAKE-IT-OR-LEAVE-IT`: ends each chat reply with a short list of the rules it applied and the ones it judged inapplicable.
 
-### Models and subagents
+### Handoffs and context
+
+These rules keep a new session on track and keep the always-loaded rules cheap.\
+*Context* is the text an agent holds in mind during a session.
+
+- `BATON-PASS`: starts a continued session from a short, factual brief instead of exploring again.
+- `CONTEXT-COINS`: keeps a rule loaded only if it changes behavior in the first ten minutes.
+
+### Model routing
 
 These rules manage cost and second opinions.\
-A *model* is the AI doing the work, and a *subagent* is a helper agent that it starts.
+A *model* is the AI doing the work, and a *subagent* is a helper agent that it starts.\
+A *tier* is a job level: Wizards give judgment, Stewards orchestrate, Smiths implement and Squires do mechanical work.
+
+- `WIZARD-IS-A-JOB`: treats tiers as intent, not as particular models.
+- `HANDS-OFF-HAMMER`: has Stewards delegate volume, except trivial edits.
+- `GRADED-OR-GROUNDED`: uses a cheaper tier only when something other than a model grades the output.
+- `FIND-DONT-FIX`: has a reviewer find problems in fresh context and never fix them.
+- `FOREIGN-COURT`: takes the reviewer from another column when practical.
+- `STEWARDS-ARE-SMARTER`: keeps judgment with Stewards; Wizards advise.
+- `TWO-DOWN-ONE-UP`: delegates down twice and up once.
+- `DIAL-NOT-DEFAULT`: sets effort by tier.
 
 - `SUBAGENT-SCOPE`: stays within its task when it is the helper.
 - `MODEL-ROUTING`: passes hard problems from a cheaper model to a stronger one.
 - `COST-GUARD`: asks before doing a long routine task on an expensive model.
 - `CHECK-DELEGATES`: briefs helpers fully and checks what they report.
-- `FRESH-REVIEW`: has someone other than the author do each review.
 - `SUBAGENTS-PLAN-ONLY`: lets helpers plan risky actions but never carry them out.
