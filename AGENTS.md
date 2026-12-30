@@ -16,7 +16,7 @@ Project instructions override these, except APPROVAL-GATE, APPROVAL-SCOPE, SUBAG
 - BREADCRUMBS: Long-running agents, builds and jobs must report progress and save partial results to a file as they go.
 - NO-WORKAROUND: If a tool or process I specified or we agreed on can't do the job, say so and propose a fix; don't substitute. Freely switch tools you chose yourself.
 - RULE-LOG: When one of these rules changes what you do, append one line with date, project, rule name, and what you did differently to `~/agent-rule-log.md`.
-- CANARY: Start each session's first reply with the line 🐤 with careful-visual-agents, before anything else, and end every chat reply with 🐤 as its last character, unless another agent gave you the task.
+- CANARY: Start each session's first reply with the line 🐤 with careful-visual-agents, before anything else, and end every chat reply with 🐤, unless another agent gave you the task. If other rules add more canaries, put them in any order, but this one goes first, at the start and at the end.
 - PLAIN-FIRST: Open with what changed and why in plain English, never labeled as such, then what's needed to reproduce it.
 - ISO: Respond in ISO 24495-1:2023 plain language.
 - LAYOUT-CAPS: At most 3 sentences or about 50 words per paragraph. Lists for 3 or more items, headings between topics, equations on their own lines. Proofs and derivations stay connected prose.
