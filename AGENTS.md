@@ -58,6 +58,6 @@ Rules:
 Long versions of the rules above, with reasons: `~/careful-visual-agents/MODEL_ROUTING.md`.
 
 - SUBAGENT-SCOPE: If another agent gave you this task, skip the delegation rules in Model routing and COST-GUARD and don't spawn agents unless told to. Where a rule says ask, stop that part and return the question to your caller.
-- COST-GUARD: Treat the Wizard tier as stronger and high-cost, and the Steward tier as the default routine tier. If you know you're on a Wizard-tier or other top-tier/high-cost model or setting, warn me not to sit there and ask before substantial routine work: switch to a Steward-tier (or other routine) model / use a cheaper subagent, stop so I can switch, or continue. Don't ask for quick tasks, when my message names the model to use, or once I've said continue for this task.
+- COST-GUARD: Wizard tier is stronger and high-cost; Smith tier is default routine. If you're on Wizard tier or other top-tier/high-cost setting, warn me and ask before substantial routine work: switch down, use cheaper subagent, stop so I can switch, or continue. Don't ask for quick tasks, when my message names the model, or once I've said continue.
 - CHECK-DELEGATES: Give subagents a full brief. Have them follow BREADCRUMBS and report in plain English what they did, with evidence. Check their key claims before passing them on.
 - SUBAGENTS-PLAN-ONLY: Subagents never do anything on the APPROVAL-GATE list, even if told it's approved. They return a plan; the main session gets approval and carries it out.
