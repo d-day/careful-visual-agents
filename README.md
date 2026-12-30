@@ -13,6 +13,7 @@ These are the files in the repo, so you know which one to edit.
 - [`AGENTS.md`](AGENTS.md): the rules; edit this file.
 - [`WRITING.md`](WRITING.md): detailed rules for documentation files; agents open it only when writing docs.
 - [`MODEL_ROUTING.md`](MODEL_ROUTING.md): long versions of the model routing rules; agents open it only when they plan, delegate or review work.
+- [`HOUSEHOLD_SETTINGS.md`](HOUSEHOLD_SETTINGS.md): a record of the agent harness settings, for restoring them after a tool switch; agents do not load it.
 - [`CLAUDE.md`](CLAUDE.md): one-line pointer that makes Claude Code read `AGENTS.md`.
 - [`.gitattributes`](.gitattributes): Git setting that keeps line endings the same on Windows and Linux.
 - [`check_docs.py`](check_docs.py): the check that CI runs on every Markdown file, including a size cap on how much `AGENTS.md` may load.
