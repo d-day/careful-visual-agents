@@ -91,7 +91,6 @@ Git is the tool that records the history of your files.
 These rules make answers and documents easy to scan.
 
 - `CANARY`: opens each session with `🐤 with careful-visual-agents` and ends every chat reply with `🐤`, so you can see the rules are still loaded, and puts `🐤` ahead of any other canary.
-- `PANE-IN-THE-ASS`: prints `⊞` once at the start of a session and once at the end of its final reply, not on every message, so you can see the rules are loaded.
 - `PLAIN-FIRST`: starts with what changed and why, in plain English.
 - `ISO`: writes replies in plain language as defined by ISO 24495-1:2023.
 - `LAYOUT-CAPS`: keeps paragraphs short and uses lists and headings.

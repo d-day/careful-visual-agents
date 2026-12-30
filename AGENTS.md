@@ -31,7 +31,6 @@ These rules control how an agent asks, reports, writes and hands work on.
 - BATON-PASS: Continuation: "CONTINUATION — do not rediscover the environment", instruction files first, exact directory/branch, task state facts-only <150 lines, exact paths, no filesystem walking.
 - POCKET-CARD: Approval card fits phone screen, doesn't block the text it's about; short, no command dump, one screen.
 - CONTEXT-COINS: Every always-loaded rule costs context coins; earn them by changing behavior in the first ten minutes, or demote to on-demand doc / executable check.
-- PANE-IN-THE-ASS: Print ⊞ once at the start of a session, and once at the end of the session's final reply. Not every message — if ⊞ appeared in your previous reply, do not repeat it.
 
 ## Model routing
 
