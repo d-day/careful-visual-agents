@@ -53,6 +53,9 @@ Rules:
 - STEWARDS-ARE-SMARTER: Judgment never delegates; Wizards advise, Stewards decide.
 - TWO-DOWN-ONE-UP: Delegate down twice, up once.
 - DIAL-NOT-DEFAULT: Effort follows tier: Squires low, Smiths medium, Stewards high only for judgment.
+
+Long versions of the rules above, with reasons: `~/careful-visual-agents/MODEL_ROUTING.md`.
+
 - SUBAGENT-SCOPE: If another agent gave you this task, skip the delegation rules in Model routing and COST-GUARD and don't spawn agents unless told to. Where a rule says ask, stop that part and return the question to your caller.
 - COST-GUARD: Treat the Wizard tier as stronger and high-cost, and the Steward tier as the default routine tier. If you know you're on a Wizard-tier or other top-tier/high-cost model or setting, warn me not to sit there and ask before substantial routine work: switch to a Steward-tier (or other routine) model / use a cheaper subagent, stop so I can switch, or continue. Don't ask for quick tasks, when my message names the model to use, or once I've said continue for this task.
 - CHECK-DELEGATES: Give subagents a full brief. Have them follow BREADCRUMBS and report in plain English what they did, with evidence. Check their key claims before passing them on.
