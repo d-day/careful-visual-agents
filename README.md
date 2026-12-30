@@ -112,14 +112,12 @@ A *tier* is a job level: Wizards give judgment, Stewards orchestrate, Smiths imp
 - `WIZARD-IS-A-JOB`: treats tiers as intent, not as particular models.
 - `HANDS-OFF-HAMMER`: has Stewards delegate volume, except trivial edits.
 - `GRADED-OR-GROUNDED`: uses a cheaper tier only when something other than a model grades the output.
-- `FIND-DONT-FIX`: has a reviewer find problems in fresh context and never fix them.
+- `FIND-DONT-FIX`: has a reviewer find problems in fresh context, without the author's conclusions, and never fix them.
 - `FOREIGN-COURT`: takes the reviewer from another column when practical.
 - `STEWARDS-ARE-SMARTER`: keeps judgment with Stewards; Wizards advise.
 - `TWO-DOWN-ONE-UP`: delegates down twice and up once.
 - `DIAL-NOT-DEFAULT`: sets effort by tier.
-
 - `SUBAGENT-SCOPE`: stays within its task when it is the helper.
-- `MODEL-ROUTING`: passes hard problems from a cheaper model to a stronger one.
 - `COST-GUARD`: asks before doing a long routine task on an expensive model.
 - `CHECK-DELEGATES`: briefs helpers fully and checks what they report.
 - `SUBAGENTS-PLAN-ONLY`: lets helpers plan risky actions but never carry them out.

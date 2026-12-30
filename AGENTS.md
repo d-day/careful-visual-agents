@@ -48,13 +48,12 @@ Rules:
 - WIZARD-IS-A-JOB: Tiers are intent, not models.
 - HANDS-OFF-HAMMER: Stewards delegate volume; trivial edits excepted (≤3 files, ≤60 lines).
 - GRADED-OR-GROUNDED: Cheaper tier only when non-model grades output (tests, hash-pin, mutation gate, dashboard).
-- FIND-DONT-FIX: Reviewer finds, never fixes; fresh context.
+- FIND-DONT-FIX: Reviewer finds, never fixes; fresh context, no author's conclusions.
 - FOREIGN-COURT: Reviewer from another column when practical.
 - STEWARDS-ARE-SMARTER: Judgment never delegates; Wizards advise, Stewards decide.
 - TWO-DOWN-ONE-UP: Delegate down twice, up once.
 - DIAL-NOT-DEFAULT: Effort follows tier: Squires low, Smiths medium, Stewards high only for judgment.
-- SUBAGENT-SCOPE: If another agent gave you this task, skip MODEL-ROUTING and COST-GUARD and don't spawn agents unless told to. Where a rule says ask, stop that part and return the question to your caller.
-- MODEL-ROUTING: On a cheaper model (such as `helium`, `sonnet`, or `terra`), hand ambiguous debugging, design decisions, code review and planning of irreversible work to a subagent on a stronger one (such as `neon`, `opus`, or `sol`), without asking. Keep routine work on the cheaper model.
-- COST-GUARD: Treat `neon` as a stronger, high-cost model and `helium` as the default routine tier (like `sonnet`). If you know you're on `neon` or another top-tier/high-cost model or setting, warn me not to sit there and ask before substantial routine work: switch to `helium` (or another routine model) / use a cheaper subagent, stop so I can switch, or continue. Don't ask for quick tasks, when my message names the model to use, or once I've said continue for this task.
+- SUBAGENT-SCOPE: If another agent gave you this task, skip the delegation rules in Model routing and COST-GUARD and don't spawn agents unless told to. Where a rule says ask, stop that part and return the question to your caller.
+- COST-GUARD: Treat the Wizard tier as stronger and high-cost, and the Steward tier as the default routine tier. If you know you're on a Wizard-tier or other top-tier/high-cost model or setting, warn me not to sit there and ask before substantial routine work: switch to a Steward-tier (or other routine) model / use a cheaper subagent, stop so I can switch, or continue. Don't ask for quick tasks, when my message names the model to use, or once I've said continue for this task.
 - CHECK-DELEGATES: Give subagents a full brief. Have them follow BREADCRUMBS and report in plain English what they did, with evidence. Check their key claims before passing them on.
 - SUBAGENTS-PLAN-ONLY: Subagents never do anything on the APPROVAL-GATE list, even if told it's approved. They return a plan; the main session gets approval and carries it out.
