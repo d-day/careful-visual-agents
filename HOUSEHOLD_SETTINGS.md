@@ -23,6 +23,7 @@ The `Today` column names the model or value in use now.
 | Thread title instructions | Custom text, see below | — |
 | Response streaming | Show finished paragraphs | — |
 | Auto-compact window | 500K | — |
+| Rule tally | Off, flag-file toggle | — |
 
 An empty cell is written as —, never left blank.
 
@@ -35,6 +36,7 @@ Tier names (Wizard, Steward, Smith, Squire) are defined in [`MODEL_ROUTING.md`](
 - *Other column*: a different vendor's model from the default thread model.
 - *Text generation model*: the model that writes thread titles and other small generated text.
 - *Auto-compact window*: the conversation size at which the harness summarizes older messages.
+- *Rule tally*: offline citation counts; see [`docs/RULE_TALLY.md`](docs/RULE_TALLY.md).
 - Pisot work drops the default thread model to 5.5, as a safety fallback.
 
 ## Thread title instructions
