@@ -123,6 +123,6 @@ The eight routing rules from `WIZARD-IS-A-JOB` to `DIAL-NOT-DEFAULT` have long v
 - `TWO-DOWN-ONE-UP`: delegates down twice and up once.
 - `DIAL-NOT-DEFAULT`: sets effort by tier.
 - `SUBAGENT-SCOPE`: stays within its task when it is the helper.
-- `COST-GUARD`: asks before doing a long routine task on an expensive model.
+- `COST-GUARD`: hands routine work on an expensive model to a cheaper subagent without asking, and checks the result.
 - `CHECK-DELEGATES`: briefs helpers fully and checks what they report.
 - `SUBAGENTS-PLAN-ONLY`: lets helpers plan risky actions but never carry them out.
