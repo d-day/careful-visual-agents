@@ -61,9 +61,8 @@ These rules say when the agent must stop and check with you, so nothing risky ha
 
 - `ASK-ON-CONFLICT`: asks when instructions clash or an important detail is missing.
 - `APPROVAL-GATE`: asks before risky actions such as deploying, spending or deleting.
-- `APPROVAL-SCOPE`: treats your OK as covering only what you were shown.
+- `APPROVAL-SCOPE`: treats your OK as covering only what you were shown, and keeps approval cards short enough for one phone screen without blocking their text.
 - `ONE-PURPOSE`: keeps each change to one purpose.
-- `POCKET-CARD`: keeps an approval card short enough for a phone screen, without hiding the text it is about.
 
 ### Honesty
 
