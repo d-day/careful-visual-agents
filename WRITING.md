@@ -10,5 +10,6 @@ These are the detailed rules for documentation files. The VISUAL-WRITING rule in
 - Keep table cells short (labels, numbers, short names); put explanations and long paths below.
 - Format matching sections the same way: all tables or all lists.
 - Open each section with one or two plain-English sentences saying what its title means and why it matters, without new jargon. Don't guess; say if you can't.
-- Explain each jargon term in a short plain sentence where it first appears. Don't guess a meaning.
+- Explain each jargon term in a short plain sentence where it first appears — in `.md` docs, PR descriptions, and chat summaries alike. Never guess a meaning.
+- When a document introduces 4 or more domain terms, put a short `Terms` list at the top in plain English instead of scattering inline parentheticals.
 - Check the rendered page, not just the source.

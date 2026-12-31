@@ -51,7 +51,7 @@ This is a summary, and [`AGENTS.md`](AGENTS.md) has the exact wording.
 A project's own instructions override these rules, except four:
 
 - `APPROVAL-GATE`
-- `APPROVAL-SCOPE`
+- `CARDS-IN-HAND`
 - `SUBAGENTS-PLAN-ONLY`
 - `NO-SECRETS`
 
@@ -61,7 +61,7 @@ These rules say when the agent must stop and check with you, so nothing risky ha
 
 - `ASK-ON-CONFLICT`: asks when instructions clash or an important detail is missing.
 - `APPROVAL-GATE`: asks before risky actions such as deploying, spending or deleting.
-- `APPROVAL-SCOPE`: treats your OK as covering only what you were shown, and keeps approval cards short enough for one phone screen without blocking their text.
+- `CARDS-IN-HAND`: treats your OK as covering only what you were shown, and keeps approval cards short enough for one phone screen without blocking their text.
 - `ONE-PURPOSE`: keeps each change to one purpose.
 
 ### Honesty
@@ -95,7 +95,7 @@ These rules make answers and documents easy to scan.
 - `LAYOUT-CAPS`: keeps paragraphs short and uses lists and headings.
 - `STRUCTURED`: lines up similar items on separate lines and prefers blocky structure over prose.
 - `VISUAL-WRITING`: highlights exact names such as machines and files, and follows [`WRITING.md`](WRITING.md) when it writes documents.
-- `TAKE-IT-OR-LEAVE-IT`: ends each chat reply, unless another agent gave it the task, with a short list of the rules it applied and the ones it judged inapplicable.
+- `TAKE-IT-OR-LEAVE-IT`: ends each chat reply with a ~15% random sample of rules (plus any with a comment), marked `✅` applied or `—` not in an evenly spaced block, with comments one line after.
 
 ### Handoffs and context
 
