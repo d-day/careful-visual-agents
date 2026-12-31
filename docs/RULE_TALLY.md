@@ -61,6 +61,52 @@ Only labels defined in `AGENTS.md` are counted by default.
 That keeps unrelated hyphenated capitals out of the numbers.
 Point `--agents` at another file to count a different rule set.
 
+## The page
+
+Every successful scan regenerates an HTML page.
+The default page is `~/rule-tally.html`.
+It is one self-contained file, readable at phone width.
+
+Open it in any browser; nothing is published anywhere.
+
+The page shows cited and changed bars per rule.
+Blue is cited, green is changed action, same scale.
+
+Rows sort by cited count, highest first.
+Counts and last-fired date sit beside each pair of bars.
+
+The header shows when the page was generated.
+It also shows whether the tally is on or off.
+
+Rules defined but never seen are listed at the bottom.
+Those zero-count rules are the CONTEXT-COINS candidates.
+
+An empty tally renders an honest empty state.
+The page never shows illustrative numbers.
+Every number comes from the tally file and `AGENTS.md`.
+
+Regenerate the page without scanning at any time.
+That rebuilds it from the existing tally file.
+
+```text
+python rule_tally.py --html
+python rule_tally.py --html ~/pages/rule-tally.html
+```
+
+Move the page that scans regenerate with `--html-out`.
+The scan then writes the page to the new location.
+
+```text
+python rule_tally.py --html-out ~/pages/rule-tally.html
+```
+
+The toggle still governs scans, not the page.
+A disabled scan writes nothing, page included.
+The page timestamp then honestly shows its staleness.
+
+An explicit `--html` still regenerates on request.
+That page header then shows the tally as off.
+
 ## What is stored
 
 Each tally row is one rule in one scanned file.

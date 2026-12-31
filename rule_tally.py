@@ -4,7 +4,12 @@
 Usage:
     python rule_tally.py [PATH ...] [--out FILE] [--state FILE]
     python rule_tally.py --summary [--out FILE]
+    python rule_tally.py --html [PAGE] [--out FILE]
     python rule_tally.py --enable | --disable | --status
+
+Every successful scan also regenerates a self-contained HTML page
+(default ~/rule-tally.html; --html-out PAGE to move it). --html
+regenerates the page from the existing tally file without scanning.
 
 No agent cooperation and no per-harness hooks: this script greps transcript
 files that harnesses already write, so it costs no agent context. It stores
@@ -23,6 +28,7 @@ Uses only the Python standard library.
 import argparse
 import collections
 import datetime
+import html
 import json
 import os
 import re
@@ -34,6 +40,7 @@ DEFINED_RE = re.compile(rf"^- ({LABEL}):", re.M)
 OFF_VALUES = {"off", "0", "false", "no"}
 DEFAULT_FLAG = os.path.expanduser("~/.rule-tally-off")
 DEFAULT_OUT = os.path.expanduser("~/rule-tally.jsonl")
+DEFAULT_HTML = os.path.expanduser("~/rule-tally.html")
 DEFAULT_STATE = os.path.expanduser("~/.rule-tally-state.json")
 # Transcript locations harnesses already write. Override with PATH arguments
 # or RULE_TALLY_PATHS (os.pathsep-separated). Missing paths are skipped.
@@ -176,6 +183,174 @@ def summarize(out_path):
     return totals
 
 
+def load_rows(out_path):
+    """All tally rows from the JSONL file; [] when missing or unreadable."""
+    rows = []
+    try:
+        with open(os.path.expanduser(out_path), encoding="utf-8") as f:
+            for line in f:
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(row, dict) and row.get("rule"):
+                    rows.append(row)
+    except OSError:
+        pass
+    return rows
+
+
+def load_known(agents_path):
+    """Labels defined in an AGENTS.md file, or None when unavailable."""
+    try:
+        with open(agents_path, encoding="utf-8") as f:
+            return defined_labels(f.read()) or None
+    except OSError:
+        return None
+
+
+def _last_fired(date_text, today):
+    """Relative label for an ISO scan date: today, yesterday, Nd ago, date."""
+    try:
+        day = datetime.date.fromisoformat(str(date_text)[:10])
+    except ValueError:
+        return str(date_text or "")
+    delta = (today - day).days
+    if delta <= 0:
+        return "today"
+    if delta == 1:
+        return "yesterday"
+    if delta < 30:
+        return f"{delta}d ago"
+    return day.isoformat()
+
+
+def render_html(rows, known=None, enabled=True, now=None):
+    """Self-contained tally page: cited vs changed bars per rule.
+
+    Real data only: rows come from the tally JSONL, zero-count rules are
+    labels defined in AGENTS.md minus rules seen. An empty tally renders
+    an honest empty state, never illustrative numbers.
+    """
+    now = now or datetime.datetime.now().astimezone()
+    per_rule = {}
+    for row in rows:
+        entry = per_rule.setdefault(
+            str(row["rule"]), {"cited": 0, "changed": 0, "last": ""})
+        outcome = row.get("outcome")
+        if outcome in ("cited", "changed"):
+            try:
+                entry[outcome] += int(row.get("count", 0))
+            except (TypeError, ValueError):
+                pass
+        date = str(row.get("date", ""))
+        if date > entry["last"]:
+            entry["last"] = date
+    seen = set(per_rule)
+    never = sorted((known or set()) - seen)
+    total_rules = len(known) if known else len(seen)
+    cited_total = sum(e["cited"] for e in per_rule.values())
+    changed_total = sum(e["changed"] for e in per_rule.values())
+    ordered = sorted(per_rule.items(),
+                       key=lambda kv: (-kv[1]["cited"], -kv[1]["changed"], kv[0]))
+    scale = max((e["cited"] for e in per_rule.values()), default=0) or 1
+    esc = html.escape
+
+    body_rows = []
+    for rule, entry in ordered:
+        cited_pct = entry["cited"] / scale * 100
+        changed_pct = entry["changed"] / scale * 100
+        body_rows.append(
+            '<div class="row">'
+            f'<div class="rule" title="{esc(rule, quote=True)}">{esc(rule)}</div>'
+            '<div class="bars">'
+            f'<div class="track"><div class="bar cited" style="width:{cited_pct:.1f}%"></div></div>'
+            f'<div class="track thin"><div class="bar changed" style="width:{changed_pct:.1f}%"></div></div>'
+            '</div>'
+            f'<div class="counts">{entry["cited"]} / {entry["changed"]}'
+            f'<br><span class="last">{esc(_last_fired(entry["last"], now.date()))}</span></div>'
+            '</div>')
+    if not ordered:
+        body_rows.append(
+            '<p class="empty">No tally rows yet. Run a scan to populate '
+            'this page; nothing here is illustrative.</p>')
+    never_text = " · ".join(esc(r) for r in never) if never else "none"
+    status = "ON" if enabled else "OFF"
+    updated = now.strftime("%d %b %Y %H:%M %Z").strip()
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule tally</title>
+<style>
+:root {{ color-scheme: light dark; --bg:#ffffff; --text:#16181d; --muted:#5c6470;
+  --border:#d8dce2; --track:#e8ebef; }}
+@media (prefers-color-scheme: dark) {{
+  :root {{ --bg:#121418; --text:#eceef1; --muted:#9aa3ae; --border:#2c313a; --track:#262b33; }}
+}}
+* {{ box-sizing:border-box; }}
+body {{ margin:0; padding:16px; background:var(--bg); color:var(--text);
+  font-family:system-ui,-apple-system,sans-serif; }}
+main {{ max-width:720px; margin:0 auto; }}
+header {{ display:flex; justify-content:space-between; align-items:baseline;
+  gap:8px; flex-wrap:wrap; }}
+h1 {{ font-size:20px; margin:0; }}
+.meta {{ font-size:12px; color:var(--muted); }}
+.status {{ font-weight:700; }}
+.legend {{ display:flex; gap:14px; flex-wrap:wrap; margin:12px 0;
+  font-size:12px; color:var(--muted); }}
+.swatch {{ display:inline-block; width:10px; height:10px; border-radius:2px; }}
+.row {{ display:grid; grid-template-columns:minmax(96px,150px) 1fr 70px;
+  gap:8px; align-items:center; margin:6px 0; font-size:12px; }}
+.rule {{ font-family:ui-monospace,SFMono-Regular,monospace; font-size:11px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }}
+.track {{ height:9px; background:var(--track); border-radius:3px; overflow:hidden; }}
+.track.thin {{ height:6px; margin-top:2px; }}
+.bar {{ height:100%; }}
+.bar.cited {{ background:#5b8def; }}
+.bar.changed {{ background:#2fbf71; }}
+.counts {{ text-align:right; color:var(--muted); }}
+.last {{ font-size:11px; }}
+.empty {{ color:var(--muted); font-size:14px; }}
+footer {{ margin-top:14px; padding-top:10px; border-top:1px solid var(--border);
+  font-size:12px; color:var(--muted); overflow-wrap:anywhere; }}
+footer code {{ font-family:ui-monospace,SFMono-Regular,monospace; font-size:11px; }}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Rule tally</h1>
+<div class="meta">updated {esc(updated)} · tally <span class="status">{status}</span></div>
+</header>
+<div class="legend">
+<span><span class="swatch" style="background:#5b8def"></span> cited</span>
+<span><span class="swatch" style="background:#2fbf71"></span> changed action</span>
+<span>{total_rules} rules · {cited_total} cited · {changed_total} changed · {len(never)} never fired</span>
+</div>
+{''.join(body_rows)}
+<footer>
+<strong>Never fired:</strong> {never_text}<br>
+<code>{{rule, count, date, outcome: cited|changed, model?, repo?}}</code>
+— one JSONL row per scan, page regenerated from it.
+</footer>
+</main>
+</body>
+</html>
+"""
+
+
+def write_html(out_path, html_path, known=None, enabled=True, now=None):
+    """Regenerate the tally page from the JSONL file. Returns the path."""
+    page = render_html(load_rows(out_path), known=known,
+                       enabled=enabled, now=now)
+    html_path = os.path.expanduser(html_path)
+    with open(html_path, "w", encoding="utf-8") as f:
+        f.write(page)
+    return html_path
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("paths", nargs="*", help="transcript files or folders")
@@ -187,6 +362,11 @@ def main(argv=None):
     ap.add_argument("--rule-log", default=None,
                     help="also ingest this RULE-LOG file as outcome=changed")
     ap.add_argument("--summary", action="store_true", help="print totals, scan nothing")
+    ap.add_argument("--html", nargs="?", const="", default=None, metavar="PAGE",
+                    help="regenerate the HTML page from the tally file, "
+                         "scan nothing (default page: --html-out value)")
+    ap.add_argument("--html-out", default=DEFAULT_HTML,
+                    help="HTML page regenerated after each scan")
     ap.add_argument("--enable", action="store_true", help="turn the tally on")
     ap.add_argument("--disable", action="store_true", help="turn the tally off")
     ap.add_argument("--status", action="store_true", help="print on or off")
@@ -214,16 +394,17 @@ def main(argv=None):
         if not totals:
             print("rule tally: no rows yet")
         return 0
+    if a.html is not None:
+        page = write_html(a.out, a.html or a.html_out,
+                          known=load_known(a.agents),
+                          enabled=is_enabled(flag=a.flag))
+        print(f"rule tally: page -> {page}")
+        return 0
     if not is_enabled(flag=a.flag):
         print("rule tally: off (run --enable to turn on)")
         return 0
 
-    known = None
-    try:
-        with open(a.agents, encoding="utf-8") as f:
-            known = defined_labels(f.read()) or None
-    except OSError:
-        pass
+    known = load_known(a.agents)
     paths = a.paths or os.environ.get("RULE_TALLY_PATHS", "").split(os.pathsep)
     paths = [p for p in paths if p] or DEFAULT_PATHS
     rows, state = scan(paths, known=known, state=load_state(a.state))
@@ -235,8 +416,9 @@ def main(argv=None):
                 f.write(json.dumps(row, sort_keys=True) + "\n")
     with open(a.state, "w", encoding="utf-8") as f:
         json.dump(state, f, sort_keys=True)
+    page = write_html(a.out, a.html_out, known=known, enabled=True)
     print(f"rule tally: {sum(r['count'] for r in rows)} citation(s) "
-          f"in {len(rows)} row(s) -> {a.out}")
+          f"in {len(rows)} row(s) -> {a.out}; page -> {page}")
     return 0
 
 

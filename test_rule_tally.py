@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Tests for rule_tally.py: extractor, toggle, incremental scan."""
+"""Tests for rule_tally.py: extractor, toggle, incremental scan, HTML page."""
+import datetime
 import json
 import os
 import tempfile
@@ -122,6 +123,105 @@ class ScanTests(unittest.TestCase):
             totals = rule_tally.summarize(out)
             self.assertEqual(totals[("COST-GUARD", "cited")], 2)
             self.assertEqual(totals[("COST-GUARD", "changed")], 1)
+
+
+class HtmlTests(unittest.TestCase):
+    NOW = datetime.datetime(2026, 12, 31, 2, 28,
+                            tzinfo=datetime.timezone.utc)
+    ROWS = [
+        {"rule": "COST-GUARD", "count": 2, "date": "2026-12-30",
+         "outcome": "cited"},
+        {"rule": "DIAGNOSE-FIRST", "count": 5, "date": "2026-12-31",
+         "outcome": "cited"},
+        {"rule": "DIAGNOSE-FIRST", "count": 3, "date": "2026-12-29",
+         "outcome": "changed"},
+        {"rule": "COST-GUARD", "count": 1, "date": "2026-12-28",
+         "outcome": "changed"},
+    ]
+    KNOWN = {"COST-GUARD", "DIAGNOSE-FIRST", "POCKET-CARD"}
+
+    def test_render_sorting_totals_never_fired(self):
+        page = rule_tally.render_html(self.ROWS, known=self.KNOWN,
+                                      enabled=True, now=self.NOW)
+        self.assertLess(page.index("DIAGNOSE-FIRST"),
+                        page.index("COST-GUARD"))
+        self.assertIn("3 rules · 7 cited · 4 changed · 1 never fired", page)
+        self.assertIn("5 / 3", page)
+        self.assertIn("2 / 1", page)
+        self.assertIn("today", page)
+        self.assertIn("yesterday", page)
+        self.assertIn("Never fired:</strong> POCKET-CARD", page)
+        self.assertIn("tally <span class=\"status\">ON</span>", page)
+        self.assertIn("#5b8def", page)
+        self.assertIn("#2fbf71", page)
+        self.assertIn("{rule, count, date, outcome: cited|changed, "
+                      "model?, repo?}", page)
+
+    def test_render_empty_state_is_honest(self):
+        page = rule_tally.render_html([], known=self.KNOWN,
+                                      enabled=False, now=self.NOW)
+        self.assertIn("No tally rows yet", page)
+        self.assertIn("3 rules · 0 cited · 0 changed · 3 never fired", page)
+        self.assertIn("tally <span class=\"status\">OFF</span>", page)
+
+    def test_render_escapes_rule_names(self):
+        rows = [{"rule": "<script>alert(1)</script>", "count": 1,
+                 "date": "2026-12-31", "outcome": "cited",
+                 "model": "<b>x</b>", "repo": 'a"b'}]
+        page = rule_tally.render_html(rows, known=set(), now=self.NOW)
+        self.assertNotIn("<script>alert(1)</script>", page)
+        self.assertIn("&lt;script&gt;", page)
+
+    def test_html_flag_regenerates_without_scanning(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "tally.jsonl")
+            page_path = os.path.join(d, "page.html")
+            agents = os.path.join(d, "AGENTS.md")
+            with open(out, "w", encoding="utf-8") as f:
+                for row in self.ROWS:
+                    f.write(json.dumps(row) + "\n")
+            with open(agents, "w", encoding="utf-8") as f:
+                f.write("- COST-GUARD: x.\n- DIAGNOSE-FIRST: y.\n"
+                        "- POCKET-CARD: z.\n")
+            rc = rule_tally.main(["--out", out, "--agents", agents,
+                                  "--flag", os.path.join(d, "off"),
+                                  "--html", page_path])
+            self.assertEqual(rc, 0)
+            with open(page_path, encoding="utf-8") as f:
+                self.assertIn("POCKET-CARD", f.read())
+
+    def test_scan_regenerates_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            transcript = os.path.join(d, "t.jsonl")
+            page_path = os.path.join(d, "page.html")
+            with open(transcript, "w", encoding="utf-8") as f:
+                f.write("COST-GUARD\n")
+            rc = rule_tally.main([
+                "--flag", os.path.join(d, "off"),
+                "--out", os.path.join(d, "tally.jsonl"),
+                "--state", os.path.join(d, "s.json"),
+                "--agents", os.path.join(d, "missing.md"),
+                "--html-out", page_path, transcript])
+            self.assertEqual(rc, 0)
+            with open(page_path, encoding="utf-8") as f:
+                self.assertIn("COST-GUARD", f.read())
+
+    def test_disabled_scan_does_not_write_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            flag = os.path.join(d, "off")
+            page_path = os.path.join(d, "page.html")
+            transcript = os.path.join(d, "t.jsonl")
+            with open(transcript, "w", encoding="utf-8") as f:
+                f.write("COST-GUARD\n")
+            rule_tally.main(["--flag", flag, "--disable"])
+            rc = rule_tally.main([
+                "--flag", flag,
+                "--out", os.path.join(d, "tally.jsonl"),
+                "--state", os.path.join(d, "s.json"),
+                "--agents", os.path.join(d, "missing.md"),
+                "--html-out", page_path, transcript])
+            self.assertEqual(rc, 0)
+            self.assertFalse(os.path.exists(page_path))
 
 
 if __name__ == "__main__":
