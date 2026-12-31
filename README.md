@@ -96,7 +96,7 @@ These rules make answers and documents easy to scan.
 - `LAYOUT-CAPS`: keeps paragraphs short and uses lists and headings.
 - `STRUCTURED`: lines up similar items on separate lines and prefers blocky structure over prose.
 - `VISUAL-WRITING`: highlights exact names such as machines and files, and follows [`WRITING.md`](WRITING.md) when it writes documents.
-- `TAKE-IT-OR-LEAVE-IT`: ends each chat reply with a short list of the rules it applied and the ones it judged inapplicable.
+- `TAKE-IT-OR-LEAVE-IT`: ends each chat reply, unless another agent gave it the task, with a short list of the rules it applied and the ones it judged inapplicable.
 
 ### Handoffs and context
 
@@ -115,14 +115,14 @@ A *tier* is a job level: Wizards give judgment, Stewards orchestrate, Smiths imp
 The eight routing rules from `WIZARD-IS-A-JOB` to `DIAL-NOT-DEFAULT` have long versions in [`MODEL_ROUTING.md`](MODEL_ROUTING.md).
 
 - `WIZARD-IS-A-JOB`: treats tiers as intent, not as particular models.
-- `HANDS-OFF-HAMMER`: has Stewards delegate volume, except trivial edits.
+- `HANDS-OFF-HAMMER`: has Stewards delegate volume, subject to `GRADED-OR-GROUNDED`, except trivial edits.
 - `GRADED-OR-GROUNDED`: uses a cheaper tier only when something other than a model grades the output.
 - `FIND-DONT-FIX`: has a reviewer find problems in fresh context, without the author's conclusions, and never fix them.
-- `FOREIGN-COURT`: takes the reviewer from another column when practical.
-- `STEWARDS-ARE-SMARTER`: keeps judgment with Stewards; Wizards advise.
+- `FOREIGN-COURT`: takes the reviewer from another vendor when practical.
+- `STEWARDS-ARE-SMARTER`: keeps final judgment with Stewards; Wizards advise.
 - `TWO-DOWN-ONE-UP`: delegates down twice and up once.
 - `DIAL-NOT-DEFAULT`: sets effort by tier.
 - `NO-YOU-DO-IT`: lets a helper delegate one tier down, at most two levels deep, and do the work itself at the bottom.
-- `COST-GUARD`: hands routine work on an expensive model to a cheaper subagent without asking, and checks the result.
+- `COST-GUARD`: hands routine work on an expensive model to a cheaper subagent without asking, and checks the result against source, except trivial edits.
 - `CHECK-DELEGATES`: briefs helpers fully and checks what they report.
 - `SUBAGENTS-PLAN-ONLY`: lets helpers plan risky actions but never carry them out.
