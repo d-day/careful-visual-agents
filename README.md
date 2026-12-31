@@ -10,14 +10,16 @@ The rules live in [`AGENTS.md`](AGENTS.md), a file that many agent tools read fo
 
 These are the files in the repo, so you know which one to edit.
 
-- [`AGENTS.md`](AGENTS.md): the rules; edit this file.
-- [`WRITING.md`](WRITING.md): detailed rules for documentation files; agents open it only when writing docs.
-- [`MODEL_ROUTING.md`](MODEL_ROUTING.md): long versions of the model routing rules; agents open it only when they plan, delegate or review work.
-- [`HOUSEHOLD_SETTINGS.md`](HOUSEHOLD_SETTINGS.md): a record of the agent harness settings, for restoring them after a tool switch; agents do not load it.
-- [`CLAUDE.md`](CLAUDE.md): one-line pointer that makes Claude Code read `AGENTS.md`.
-- [`.gitattributes`](.gitattributes): Git setting that keeps line endings the same on Windows and Linux.
-- [`check_docs.py`](check_docs.py): the check that CI runs on every Markdown file, including a size cap on how much `AGENTS.md` may load.
-- `README.md`: this page.
+| File | Role | Loaded |
+|---|---|---|
+| [`AGENTS.md`](AGENTS.md) | Core rules (edit here) | Always |
+| [`WRITING.md`](WRITING.md) | Docs, PR, visual style | On-demand |
+| [`MODEL_ROUTING.md`](MODEL_ROUTING.md) | Long routing rules | On-demand |
+| [`docs/HANDOFF.md`](docs/HANDOFF.md) | Continuation brief format | On-demand |
+| [`check_docs.py`](check_docs.py) | CI linter and cap | CI only |
+
+> [!NOTE]
+> [`HOUSEHOLD_SETTINGS.md`](HOUSEHOLD_SETTINGS.md) is a human backup of harness settings (agents never load it). [`CLAUDE.md`](CLAUDE.md) is a 1-line pointer to `AGENTS.md`. [`.gitattributes`](.gitattributes) keeps line endings consistent across Windows and Linux.
 
 ## Use it in all your projects
 
@@ -92,9 +94,13 @@ These rules make answers and documents easy to scan.
 - `CANARY`: opens each session with `🐤 with careful-visual-agents` and ends every chat reply with `🐤`, so you can see the rules are still loaded, and puts `🐤` ahead of any other canary.
 - `PLAIN-FIRST`: starts with what changed and why, in plain English.
 - `ISO`: writes replies in plain language as defined by ISO 24495-1:2023.
-- `LAYOUT-CAPS`: keeps paragraphs short and uses lists and headings.
-- `STRUCTURED`: lines up similar items on separate lines and prefers blocky structure over prose.
-- `VISUAL-WRITING`: highlights exact names such as machines and files, and follows [`WRITING.md`](WRITING.md) when it writes documents.
+- `SHORT-SCROLL`: keeps narrative paragraphs to 2 lines (~35 words) with blank lines between blocks.
+- `NO-PIKE-WALL`: caps bullet groups at 5 with bold lead-ins, splitting larger sets with headers, tables, or cards.
+- `TABLES`: keeps tables compact (max 3 columns, or 4 for multi-vendor matrices).
+- `VISUAL-WRITING`: puts exact names in backticks and points to [`WRITING.md`](WRITING.md).
+- `HERALD-BILL`: formats PR descriptions like a billboard (`Summary`, `What Changed`, `Verification`, optional `Risks`).
+- `TAVERN-SIGN`: makes docs skimmable with a top `TL;DR`, GitHub callouts, and tagged code fences.
+- `ILLUMINATED-PAGE`: requires visuals to be generated from code or real captures, checked at phone width.
 - `TAKE-IT-OR-LEAVE-IT`: ends each chat reply with a ~15% random sample of rules (plus any with a comment), marked `✅` applied or `—` not in an evenly spaced block, with comments one line after.
 
 ### Handoffs and context

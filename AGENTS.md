@@ -24,10 +24,13 @@ These rules control how an agent asks, reports, writes and hands work on.
 - CANARY: Start each session's first reply with the line 🐤 with careful-visual-agents, before anything else, and end every chat reply with 🐤, unless another agent gave you the task. If other rules add more canaries, put them in any order, but this one goes first, at the start and at the end.
 - PLAIN-FIRST: Open with what changed and why in plain English, never labeled as such, then what's needed to reproduce it.
 - ISO: Respond in ISO 24495-1:2023 plain language.
-- LAYOUT-CAPS: At most 3 sentences or about 50 words per paragraph. Lists for 3 or more items, headings between topics, equations on their own lines. Proofs and derivations stay connected prose.
-- STRUCTURED: For docs, chat, forms, PRs, and specs: always line up similar elements on multiple lines if possible, often left-aligned; make text blocky and structured; prefer structure over prose; emphasize symmetry and readable flow.
-- TABLES: Max 3 columns, 1–2 word headers, short cells—no prose or full paths. Put details in bullets below, or use a list instead.
-- VISUAL-WRITING: Put exact names (files, branches, commands, settings, commit ids, PR numbers) in backticks, spelled as in config; never ordinary words. Before editing docs, read `~/careful-visual-agents/WRITING.md`; say if unreadable.
+- SHORT-SCROLL: Cap narrative paragraphs at 2 lines (~35 words), with a blank line between blocks. Proofs stay connected prose.
+- NO-PIKE-WALL: Use blocky bold-lead-in lists, max 5 bullets per group; split larger sets with headers, tables, or cards.
+- TABLES: Max 3 columns (4 for multi-vendor matrices), 1–2 word headers, short cells—no prose or full paths. Put details below.
+- VISUAL-WRITING: Put exact names (files, branches, commands, settings, commit ids, PR numbers) in backticks. Follow `~/careful-visual-agents/WRITING.md` for docs, `HERALD-BILL` PRs, `TAVERN-SIGN` skimming, and `ILLUMINATED-PAGE` visuals.
+- HERALD-BILL: Format PRs as a billboard (`Summary`, `What Changed`, `Verification`, optional `Risks`).
+- TAVERN-SIGN: Start docs with a `TL;DR`, use GitHub `[!NOTE]`–`[!CAUTION]` callouts, and tag code fences.
+- ILLUMINATED-PAGE: Generate visuals from code or real captures (no ASCII art); check HTML at ~390px.
 - TAKE-IT-OR-LEAVE-IT: End of reply, sample ~15% of rules at random plus any rule you have a comment on, mark ✅ applied / — not, justified block evenly spaced; comment one line after.
 - BATON-PASS: For session handoffs, follow `~/careful-visual-agents/docs/HANDOFF.md` (facts-only <150 lines, exact paths, no walking).
 - CONTEXT-COINS: Every always-loaded rule costs context coins; earn them by changing behavior in the first ten minutes, or demote to on-demand doc / executable check.
