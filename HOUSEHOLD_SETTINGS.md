@@ -23,7 +23,7 @@ The `Today` column names the model or value in use now.
 | Thread title instructions | Custom text, see below | — |
 | Response streaming | Show finished paragraphs | — |
 | Auto-compact window | 500K | — |
-| Rule tally | On, flag-file toggle | — |
+| Rule tally | Off, flag-file toggle | — |
 
 An empty cell is written as —, never left blank.
 
