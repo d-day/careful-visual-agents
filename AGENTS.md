@@ -15,6 +15,7 @@ These rules control how an agent asks, reports, writes and hands work on.
 - ONE-PURPOSE: One purpose per change. Don't add scope, dependencies or infrastructure without asking.
 - DIAGNOSE-FIRST: Before a fix, state the cause and your evidence.
 - BRANCH-FLOW: With a remote, work on a branch and open a pull request; never push to the default branch or force-push a shared one. Without one, commit finished work to a local branch unasked. Outside git, just edit.
+- BIG-RED-BUTTON: First to see red `main` CI, notify awake project threads: stop opening/merging PRs, link run; fix-forward only until green. Don't wake settled or repeat.
 - NO-SECRETS: Never put credentials, account identifiers or personal data in commits, logs, pull requests or external services unless I ask.
 - HONEST-REPORT: Say what you checked, what you didn't, and what's inferred or guessed. A timeout or partial result is undecided, not a "no".
 - BREADCRUMBS: Long-running agents, builds and jobs must report progress and save partial results to a file as they go.
