@@ -36,15 +36,15 @@ The short form is what every session loads, and the long form here is for planni
 
 - `WIZARD-IS-A-JOB`: Tiers state intent, not models.\
   Even the top tier is a job description, not a name; when models rotate, update the matrix snapshot, not the rules.
-- `HANDS-OFF-HAMMER`: Stewards delegate as much as they can to Smiths, who delegate further to Squires.\
-  The Steward's job is decomposition, judgment, review, integration — not volume work.\
-  Trivial one-liners excepted (≤3 files, ≤60 lines).
+- `HANDS-OFF-HAMMER`: Stewards delegate as much as they can to Smiths, who delegate further to Squires, subject to GRADED-OR-GROUNDED.\
+  GRADED-OR-GROUNDED trivial edits excepted (≤3 files, ≤60 lines); ungraded volume does not delegate.\
+  The Steward's job is decomposition, judgment, review, integration — not volume work.
 - `GRADED-OR-GROUNDED`: A cheaper tier is safe only when something other than a model grades the output: tests, hash-pin, mutation gate, dashboard.\
   Ungraded work doesn't go down.
 - `FIND-DONT-FIX`: Reviewer reports findings, never fixes.\
   Verifier never shares context with the producer, and never receives the author's conclusions.
 - `FOREIGN-COURT`: Reviewer from a different vendor column than the Smith who built it, when practical.
-- `STEWARDS-ARE-SMARTER`: Never delegate judgment.\
+- `STEWARDS-ARE-SMARTER`: Final judgment never delegates.\
   Wizards advise, Stewards decide; synthesis and verdict stay with the Steward.
 - `TWO-DOWN-ONE-UP`: Delegate down twice (Steward → Smith → Squire), up once (Steward → Wizard).\
   Depth two, deliberately; most systems stop at one.

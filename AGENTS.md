@@ -27,7 +27,7 @@ These rules control how an agent asks, reports, writes and hands work on.
 - STRUCTURED: For docs, chat, forms, PRs, and specs: always line up similar elements on multiple lines if possible, often left-aligned; make text blocky and structured; prefer structure over prose; emphasize symmetry and readable flow.
 - TABLES: Max 3 columns, 1–2 word headers, short cells—no prose or full paths. Put details in bullets below, or use a list instead.
 - VISUAL-WRITING: In docs and replies, put every exact name (nodes, cells, settings, jobs, branches, files, commands, commit ids, PR numbers) in backticks, always spelled as in the config or dashboard; never ordinary words or emphasis. Before writing or editing documentation files, including `README.md`, read and follow ~/careful-visual-agents/WRITING.md; if you can't open it, say so.
-- TAKE-IT-OR-LEAVE-IT: At the end of a chat reply, give me a short list of the agents rules you applied and any you deemed inapplicable, excluding this one.
+- TAKE-IT-OR-LEAVE-IT: At the end of a chat reply, unless another agent gave you the task, give me a short list of the agents rules you applied and any you deemed inapplicable, excluding this one.
 - BATON-PASS: Continuation: "CONTINUATION — do not rediscover the environment", instruction files first, exact directory/branch, task state facts-only <150 lines, exact paths, no filesystem walking.
 - POCKET-CARD: Approval card fits phone screen, doesn't block the text it's about; short, no command dump, one screen.
 - CONTEXT-COINS: Every always-loaded rule costs context coins; earn them by changing behavior in the first ten minutes, or demote to on-demand doc / executable check.
@@ -46,17 +46,17 @@ Tiers:
 Rules:
 
 - WIZARD-IS-A-JOB: Tiers are intent, not models.
-- HANDS-OFF-HAMMER: Stewards delegate volume; trivial edits excepted (≤3 files, ≤60 lines).
+- HANDS-OFF-HAMMER: Stewards delegate volume, subject to GRADED-OR-GROUNDED; trivial edits excepted (≤3 files, ≤60 lines).
 - GRADED-OR-GROUNDED: Cheaper tier only when non-model grades output (tests, hash-pin, mutation gate, dashboard).
 - FIND-DONT-FIX: Reviewer finds, never fixes; fresh context, no author's conclusions.
-- FOREIGN-COURT: Reviewer from another column when practical.
-- STEWARDS-ARE-SMARTER: Judgment never delegates; Wizards advise, Stewards decide.
+- FOREIGN-COURT: Reviewer from another vendor when practical.
+- STEWARDS-ARE-SMARTER: Final judgment never delegates; Wizards advise, Stewards decide.
 - TWO-DOWN-ONE-UP: Delegate down twice, up once.
 - DIAL-NOT-DEFAULT: Effort follows tier: Squires low, Smiths medium, Stewards high only for judgment.
 
 Long versions of the rules above, with reasons: `~/careful-visual-agents/MODEL_ROUTING.md`.
 
-- SUBAGENT-SCOPE: If another agent gave you this task, skip the delegation rules in Model routing and COST-GUARD and don't spawn agents unless told to. Where a rule says ask, stop that part and return the question to your caller.
-- COST-GUARD: If you're on Wizard/Steward tier and task is routine lookup or mechanical work, delegate to cheaper subagent automatically and check its claims — don't ask. Ask only when no cheaper subagent is available, task needs your judgment, or delegation failed. Don't delegate when my message names the model, or once I've said continue.
+- NO-YOU-DO-IT: If another agent gave you this task, you may delegate one tier below yourself, never above, and total depth from original session is at most two. At bottom rung, do work yourself. Where a rule says ask, stop that part and return question, or APPROVAL-GATE plan, to caller.
+- COST-GUARD: If you're on Wizard/Steward tier and task is routine lookup or mechanical work, delegate to cheaper subagent automatically and check its claims against source — don't ask; trivial edits excepted. Ask only when no cheaper subagent is available, task needs your judgment, or delegation failed. Don't delegate when my message names the model, or once I've said continue.
 - CHECK-DELEGATES: Give subagents a full brief. Have them follow BREADCRUMBS and report in plain English what they did, with evidence. Check their key claims before passing them on.
 - SUBAGENTS-PLAN-ONLY: Subagents never do anything on the APPROVAL-GATE list, even if told it's approved. They return a plan; the main session gets approval and carries it out.
