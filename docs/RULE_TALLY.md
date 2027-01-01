@@ -157,6 +157,25 @@ Read the two outcomes side by side, never merged.
 High cited and low changed suggests ceremony, not effect.
 Low cited and steady changed suggests quiet, real influence.
 
+## Which rule could make room
+
+`MUSICAL-CHAIRS` uses this when you add a rule.
+
+```text
+python rule_tally.py --chairs
+```
+
+It names up to three rules, and only when all of these hold:
+
+- **No effect:** `RULE-LOG` has never recorded the rule changing anything.
+- **300 sessions** since the rule was added and logging began.
+- **30 days** over the same period, because sessions in one week are alike.
+- **Not a safety rule:** those matter even when they rarely fire.
+
+No effect in 300 sessions means the rule acts in under 1% of them, with 95% confidence.
+That treats sessions as independent and assumes agents log every effect.
+Neither is fully true, so a named rule is a question for you, not a verdict.
+
 ## Limits
 
 Ignored rules leave no trace in transcripts.

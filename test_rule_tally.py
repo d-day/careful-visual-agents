@@ -215,6 +215,41 @@ class AgentTextTests(unittest.TestCase):
             self.assertIsNone(rule_tally.load_known([d + "/none.md"]))
 
 
+class ChairsTests(unittest.TestCase):
+    """A rule is offered for a swap only with enough data and no effect."""
+    OLD = datetime.date(2026, 12, 1)
+    TODAY = datetime.date(2027, 2, 1)
+    ROWS = [{"rule": "GOOD-RULE", "count": 1, "outcome": "changed",
+             "date": "2026-12-01"},
+            {"rule": "WEAK-RULE", "count": 9, "outcome": "cited"}]
+
+    def chairs(self, rules, sessions=300, today=TODAY, rows=ROWS):
+        days = [datetime.date(2026, 12, 20)] * sessions
+        return rule_tally.chairs(rules, rows, days, today)
+
+    def test_weakest_rule_first_and_used_rule_never(self):
+        weak, waiting = self.chairs({"GOOD-RULE": self.OLD, "WEAK-RULE": self.OLD,
+                                     "MUTE-RULE": self.OLD})
+        self.assertEqual([w[0] for w in weak], ["MUTE-RULE", "WEAK-RULE"])
+        self.assertLess(weak[0][2], 0.01)
+        self.assertEqual(waiting, 0)
+
+    def test_too_few_sessions_or_days_waits(self):
+        rules = {"MUTE-RULE": self.OLD}
+        self.assertEqual(self.chairs(rules, sessions=299), ([], 1))
+        self.assertEqual(self.chairs(rules, today=datetime.date(2026, 12, 30)),
+                         ([], 1))
+
+    def test_sessions_before_the_rule_do_not_count(self):
+        self.assertEqual(self.chairs({"MUTE-RULE": datetime.date(2026, 12, 25)}),
+                         ([], 1))
+
+    def test_safety_rules_unknown_dates_and_no_log_are_not_offered(self):
+        self.assertEqual(self.chairs({"NO-SECRETS": self.OLD}), ([], 0))
+        self.assertEqual(self.chairs({"MUTE-RULE": None}), ([], 1))
+        self.assertEqual(self.chairs({"MUTE-RULE": self.OLD}, rows=[]), ([], 1))
+
+
 class HtmlTests(unittest.TestCase):
     NOW = datetime.datetime(2026, 12, 31, 2, 28,
                             tzinfo=datetime.timezone.utc)

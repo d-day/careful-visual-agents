@@ -34,6 +34,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 
 LABEL = r"[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+"
@@ -51,6 +52,12 @@ DEFAULT_PATHS = [
     os.path.expanduser("~/.claude/projects"),
     os.path.expanduser("~/.codex/sessions"),
 ]
+MIN_SESSIONS = 300  # no effect in 300 sessions: under 1% at 95% confidence
+MIN_DAYS = 30
+# Safety rules matter when they fire rarely, so --chairs never offers them.
+PROTECTED = {"APPROVAL-GATE", "CARDS-IN-HAND", "SUBAGENTS-PLAN-ONLY",
+             "NO-SECRETS", "UNTRUSTED-CONTENT", "HONEST-TESTS",
+             "BIG-RED-BUTTON"}
 SEEN = "#seen"  # state key: replies already counted, as short hashes
 TEXT_SUFFIXES = (".jsonl", ".json", ".md", ".txt", ".log")
 
@@ -274,6 +281,65 @@ def load_known(agents_paths):
     return known or None
 
 
+def session_days(paths):
+    """Last-written day of each session transcript, subagents left out."""
+    days = []
+    for path in iter_transcripts(paths):
+        if path.lower().endswith(".jsonl") and "subagents" not in path:
+            try:
+                days.append(datetime.date.fromtimestamp(os.path.getmtime(path)))
+            except OSError:
+                continue
+    return days
+
+
+def rule_added(rule, agents_path):
+    """Day the rule's label first appeared in its file's Git history, or None."""
+    folder, name = os.path.split(os.path.abspath(os.path.expanduser(agents_path)))
+    try:
+        r = subprocess.run(["git", "-C", folder, "log", "--reverse",
+                            "--format=%cs", f"-S{rule}:", "--", name],
+                           capture_output=True, text=True, timeout=30,
+                           stdin=subprocess.DEVNULL)
+        return datetime.date.fromisoformat(r.stdout.split()[0])
+    except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+        return None
+
+
+def chairs(rules, rows, days, today):
+    """Rules with enough sessions and no logged effect, weakest first.
+
+    `rules` maps each label to the day it was added. Returns (weak, waiting):
+    weak holds (rule, sessions, limit, cited), and waiting counts the rules
+    that lack data. By the exact form of the "rule of three", no effect in n
+    sessions means, with 95% confidence, an effect in under `limit` of them.
+    Sessions in one week resemble each other, so a rule also needs MIN_DAYS.
+    """
+    changed, cited = set(), collections.Counter()
+    log_days = []
+    for row in rows:
+        if row.get("outcome") == "changed":
+            changed.add(row["rule"])
+            log_days.append(str(row.get("date") or "")[:10])
+        else:
+            cited[row["rule"]] += row.get("count", 0)
+    log_days = [d for d in log_days if DATE_RE.fullmatch(d)]
+    if not log_days:
+        return [], len(rules)
+    log_start = datetime.date.fromisoformat(min(log_days))
+    weak, waiting = [], 0
+    for rule, added in rules.items():
+        if rule in changed or rule in PROTECTED:
+            continue
+        start = max(added, log_start) if added else None
+        n = sum(d > start for d in days) if start else 0
+        if n < MIN_SESSIONS or (today - start).days < MIN_DAYS:
+            waiting += 1
+            continue
+        weak.append((rule, n, 1 - 0.05 ** (1 / n), cited[rule]))
+    return sorted(weak, key=lambda w: (w[3] / w[1], w[0])), waiting
+
+
 def _last_fired(date_text, today):
     """Relative label for an ISO scan date: today, yesterday, Nd ago, date."""
     try:
@@ -428,6 +494,9 @@ def main(argv=None):
     ap.add_argument("--rule-log", default=None,
                     help="also ingest this RULE-LOG file as outcome=changed")
     ap.add_argument("--summary", action="store_true", help="print totals, scan nothing")
+    ap.add_argument("--chairs", action="store_true",
+                    help="list up to 3 rules with enough data and no logged "
+                         "effect, or say there is not enough data")
     ap.add_argument("--html", nargs="?", const="", default=None, metavar="PAGE",
                     help="regenerate the HTML page from the tally file, "
                          "scan nothing (default page: --html-out value)")
@@ -460,6 +529,21 @@ def main(argv=None):
             print(f"{rule} {outcome} {n}")
         if not totals:
             print("rule tally: no rows yet")
+        return 0
+    if a.chairs:
+        rules = {}
+        for path in a.agents:
+            for rule in load_known([path]) or ():
+                rules[rule] = rule_added(rule, path)
+        weak, waiting = chairs(rules, load_rows(a.out),
+                               session_days(a.paths or DEFAULT_PATHS),
+                               datetime.date.today())
+        for rule, n, limit, cited in weak[:3]:
+            print(f"{rule}: no logged effect in {n} sessions (95% sure it acts "
+                  f"in under {limit:.1%}), mentioned {cited} time(s)")
+        if not weak:
+            print(f"not enough data: {waiting} rule(s) still need "
+                  f"{MIN_SESSIONS} sessions and {MIN_DAYS} days")
         return 0
     if a.html is not None:
         page = write_html(a.out, a.html or a.html_out,
