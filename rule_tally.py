@@ -11,9 +11,10 @@ Every successful scan also regenerates a self-contained HTML page
 (default ~/rule-tally.html; --html-out PAGE to move it). --html
 regenerates the page from the existing tally file without scanning.
 
-No agent cooperation and no per-harness hooks: this script greps transcript
-files that harnesses already write, so it costs no agent context. It stores
-counts and metadata only, never transcript text.
+No agent cooperation and no per-harness hooks: this script reads transcript
+files that harnesses already write, so it costs no agent context. In Claude
+and Codex transcripts it counts only text the agent wrote, not rule text a
+session loaded. It stores counts and metadata only, never transcript text.
 
 Toggle (quick on/off, checked before any scanning):
     python rule_tally.py --disable   # creates the flag file; scans exit 0
@@ -28,6 +29,7 @@ Uses only the Python standard library.
 import argparse
 import collections
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -36,7 +38,8 @@ import sys
 
 LABEL = r"[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+"
 LABEL_RE = re.compile(rf"(?<![A-Za-z0-9_-])({LABEL})(?![A-Za-z0-9_-])")
-DEFINED_RE = re.compile(rf"^- ({LABEL}):", re.M)
+DEFINED_RE = re.compile(rf"^- (?:\*\*)?({LABEL}):", re.M)
+DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 OFF_VALUES = {"off", "0", "false", "no"}
 DEFAULT_FLAG = os.path.expanduser("~/.rule-tally-off")
 DEFAULT_OUT = os.path.expanduser("~/rule-tally.jsonl")
@@ -48,6 +51,7 @@ DEFAULT_PATHS = [
     os.path.expanduser("~/.claude/projects"),
     os.path.expanduser("~/.codex/sessions"),
 ]
+SEEN = "#seen"  # state key: replies already counted, as short hashes
 TEXT_SUFFIXES = (".jsonl", ".json", ".md", ".txt", ".log")
 
 
@@ -60,7 +64,7 @@ def is_enabled(env=None, flag=DEFAULT_FLAG):
 
 
 def defined_labels(agents_text):
-    """Rule labels defined as '- LABEL:' bullets in AGENTS.md text."""
+    """Rule labels defined as '- LABEL:' or '- **LABEL:**' bullets."""
     return set(DEFINED_RE.findall(agents_text))
 
 
@@ -107,64 +111,122 @@ def load_state(state_path):
         return {}
 
 
-def scan(paths, known=None, state=None, today=None):
-    """Scan new bytes of each transcript. Returns (rows, new_state).
+def written_text(line):
+    """Return (text, time) for what an agent wrote in one transcript line.
 
-    One row per (file, rule): rule, count, date, source, outcome, plus
+    Claude and Codex transcripts also hold loaded rules, prompts and tool
+    output; those give "". A line in any other format counts as it is.
+    Time is the message's own timestamp, or None.
+    """
+    if not line.lstrip().startswith("{"):
+        return line, None
+    try:
+        rec = json.loads(line)
+    except ValueError:
+        return "", None
+    if "type" not in rec:
+        return line, None
+    time = str(rec.get("timestamp") or "")
+    time = time if DATE_RE.match(time) else None
+    msg = rec.get("message") if rec["type"] == "assistant" else rec.get("payload")
+    if (not isinstance(msg, dict) or msg.get("role") != "assistant"
+            or rec["type"] not in ("assistant", "response_item")):
+        return "", time
+    content = msg.get("content")
+    if isinstance(content, str):
+        return content, time
+    return "\n".join(b.get("text") or "" for b in content or []
+                     if isinstance(b, dict)
+                     and b.get("type") in ("text", "output_text")), time
+
+
+def new_lines(path, state):
+    """Yield lines added since the last scan, and move the saved position.
+
+    An unfinished last line of a .jsonl file is left for the next scan.
+    """
+    size = os.path.getsize(path)
+    offset = state.get(path, 0)
+    if offset > size:  # truncated or rotated: start over
+        offset = 0
+    if offset < size:
+        with open(path, "rb") as f:
+            f.seek(offset)
+            for raw in f:
+                if path.lower().endswith(".jsonl") and not raw.endswith(b"\n"):
+                    break
+                offset += len(raw)
+                yield raw.decode("utf-8", errors="replace")
+    state[path] = offset
+
+
+def scan(paths, known=None, state=None, today=None):
+    """Scan new lines of each transcript. Returns (rows, new_state).
+
+    One row per (file, rule, date): rule, count, date, source, outcome, plus
     model/repo when a counted line names them. Outcome is "cited":
-    a transcript mention, not proof the rule changed a decision.
+    an agent's mention, not proof the rule changed a decision.
+
+    Resuming or branching a session copies its old replies into a new file,
+    so each timed reply counts once, in the first file that holds it.
     """
     state = dict(state or {})
+    seen = set(state.get(SEEN, ()))
     today = today or datetime.date.today().isoformat()
     rows = []
     for path in iter_transcripts(paths):
+        counts, meta = collections.Counter(), {}
         try:
-            size = os.path.getsize(path)
-            offset = state.get(path, 0)
-            if offset > size:  # truncated or rotated: start over
-                offset = 0
-            if offset == size:
-                continue
-            with open(path, "rb") as f:
-                f.seek(offset)
-                chunk = f.read()
+            for line in new_lines(path, state):
+                if line.startswith('{"') and '"assistant"' not in line \
+                        and '"type"' in line:
+                    continue  # quick skip: no agent wrote this line
+                if not LABEL_RE.search(line):
+                    continue
+                text, time = written_text(line)
+                found = extract_counts(text, known)
+                if not found:
+                    continue
+                if time:
+                    key = hashlib.sha256((time + text).encode()).hexdigest()[:16]
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                date = time[:10] if time else None
+                for rule, n in found.items():
+                    counts[(rule, date or today)] += n
+                for k, v in line_metadata(line).items():
+                    meta.setdefault(k, v)
         except OSError:
             continue
-        state[path] = size
-        text = chunk.decode("utf-8", errors="replace")
-        counts = extract_counts(text, known)
-        if not counts:
-            continue
-        meta = {}
-        for line in text.splitlines():
-            if LABEL_RE.search(line):
-                meta.update({k: v for k, v in line_metadata(line).items()
-                             if k not in meta})
-            if len(meta) == 2:
-                break
-        for rule in sorted(counts):
-            row = {"rule": rule, "count": counts[rule], "date": today,
-                   "source": path, "outcome": "cited"}
-            row.update(meta)
-            rows.append(row)
+        for (rule, date), n in sorted(counts.items()):
+            rows.append({"rule": rule, "count": n, "date": date,
+                         "source": path, "outcome": "cited", **meta})
+    if seen:
+        state[SEEN] = sorted(seen)
     return rows, state
 
 
-def rule_log_rows(path, known=None, today=None):
-    """Rows from the RULE-LOG file (~/agent-rule-log.md by convention).
+def rule_log_rows(path, known=None, today=None, state=None):
+    """Rows for new lines of the RULE-LOG file (~/agent-rule-log.md).
 
     Those lines are agent-written when a rule changed what it did, so
-    their outcome is "changed", a stronger signal than "cited".
+    their outcome is "changed", a stronger signal than "cited". `state` is
+    updated in place, so a later run does not count the same lines again.
     """
     today = today or datetime.date.today().isoformat()
+    path = os.path.expanduser(path)
+    counts = collections.Counter()
     try:
-        with open(os.path.expanduser(path), encoding="utf-8") as f:
-            text = f.read()
+        for line in new_lines(path, {} if state is None else state):
+            m = DATE_RE.search(line[:20])
+            for rule, n in extract_counts(line, known).items():
+                counts[(rule, m.group() if m else today)] += n
     except OSError:
         return []
-    return [{"rule": rule, "count": n, "date": today,
-             "source": os.path.expanduser(path), "outcome": "changed"}
-            for rule, n in sorted(extract_counts(text, known).items())]
+    return [{"rule": rule, "count": n, "date": date,
+             "source": path, "outcome": "changed"}
+            for (rule, date), n in sorted(counts.items())]
 
 
 def summarize(out_path):
@@ -200,13 +262,16 @@ def load_rows(out_path):
     return rows
 
 
-def load_known(agents_path):
-    """Labels defined in an AGENTS.md file, or None when unavailable."""
-    try:
-        with open(agents_path, encoding="utf-8") as f:
-            return defined_labels(f.read()) or None
-    except OSError:
-        return None
+def load_known(agents_paths):
+    """Labels defined in the given rule files, or None when there are none."""
+    known = set()
+    for path in agents_paths:
+        try:
+            with open(os.path.expanduser(path), encoding="utf-8") as f:
+                known |= defined_labels(f.read())
+        except OSError:
+            continue
+    return known or None
 
 
 def _last_fired(date_text, today):
@@ -357,8 +422,9 @@ def main(argv=None):
     ap.add_argument("--out", default=DEFAULT_OUT, help="tally JSONL file")
     ap.add_argument("--state", default=DEFAULT_STATE, help="scan state file")
     ap.add_argument("--flag", default=DEFAULT_FLAG, help="off-flag file")
-    ap.add_argument("--agents", default="AGENTS.md",
-                    help="count only labels defined in this file, if present")
+    ap.add_argument("--agents", action="append", metavar="FILE",
+                    help="count only labels defined in this file, if present; "
+                         "repeat for more files (default: AGENTS.md)")
     ap.add_argument("--rule-log", default=None,
                     help="also ingest this RULE-LOG file as outcome=changed")
     ap.add_argument("--summary", action="store_true", help="print totals, scan nothing")
@@ -371,6 +437,7 @@ def main(argv=None):
     ap.add_argument("--disable", action="store_true", help="turn the tally off")
     ap.add_argument("--status", action="store_true", help="print on or off")
     a = ap.parse_args(argv)
+    a.agents = a.agents or ["AGENTS.md"]
 
     if a.disable:
         with open(a.flag, "w", encoding="utf-8") as f:
@@ -409,7 +476,7 @@ def main(argv=None):
     paths = [p for p in paths if p] or DEFAULT_PATHS
     rows, state = scan(paths, known=known, state=load_state(a.state))
     if a.rule_log:
-        rows += rule_log_rows(a.rule_log, known=known)
+        rows += rule_log_rows(a.rule_log, known=known, state=state)
     if rows:
         with open(a.out, "a", encoding="utf-8") as f:
             for row in rows:
