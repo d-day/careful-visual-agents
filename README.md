@@ -62,6 +62,7 @@ A project's own instructions override these rules, except four:
 These rules say when the agent must stop and check with you, so nothing risky happens by surprise.
 
 - `ASK-ON-CONFLICT`: asks when instructions clash or an important detail is missing.
+- `LOST-IN-DICTATION`: reads odd words by sound, and says how it read them when a mishearing could change the action.
 - `APPROVAL-GATE`: asks before risky actions such as deploying, spending or deleting.
 - `CARDS-IN-HAND`: treats your OK as covering only what you were shown, and keeps approval cards short enough for one phone screen without blocking their text.
 - `ONE-PURPOSE`: keeps each change to one purpose.
