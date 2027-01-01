@@ -71,6 +71,7 @@ These rules say when the agent must stop and check with you, so nothing risky ha
 These rules keep reports trustworthy, so you can tell what was really checked.
 
 - `HONEST-TESTS`: never weakens a test to make it pass.
+- `TASTE-THE-SOUP`: requires one real run, not only passing tests, before an agent says something works.
 - `HONEST-REPORT`: says what it checked, what it did not and what it guessed.
 - `BREADCRUMBS`: reports progress and saves partial results during long work.
 - `ALL-HANDS`: builds tools, hooks and notes that any vendor's agent can use.
