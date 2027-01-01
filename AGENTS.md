@@ -26,6 +26,7 @@ These rules control how an agent asks, reports, writes and hands work on.
 - PLAIN-FIRST: Open with what changed and why in plain English, never labeled as such, then what's needed to reproduce it.
 - ISO: Respond in ISO 24495-1:2023 plain language.
 - SHORT-SCROLL: Cap narrative paragraphs at 2 lines (~35 words), with a blank line between blocks. Proofs stay connected prose.
+- POSTCARD-PEN-PAL: A chat reply fits on a postcard: about 120 words, one table or list at most, any decision for me in bold at the end. Never cut a failure, risk or unchecked item to fit; give it one line. Offer the rest as "More on the back: …". In multi-step work, send a card as each step ends, with the same three lines (**Just happened**, **Now**, **Next**), changing only what moved. Go longer only when I ask.
 - NO-PIKE-WALL: Use blocky bold-lead-in lists, max 5 bullets per group; split larger sets with headers, tables, or cards.
 - TABLES: Max 3 columns (4 for multi-vendor matrices), 1–2 word headers, short cells—no prose or full paths. Put details below.
 - VISUAL-WRITING: Put exact names (files, branches, commands, settings, commit ids, PR numbers) in backticks. Follow `~/careful-visual-agents/WRITING.md` for docs, `HERALD-BILL` PRs, `TAVERN-SIGN` skimming, and `ILLUMINATED-PAGE` visuals.
