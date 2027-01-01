@@ -85,6 +85,7 @@ Git is the tool that records the history of your files.
 
 - `CODE-OVER-DOCS`: follows the habits of existing code and tells you where the documents differ.
 - `BRANCH-FLOW`: works on a branch (a separate line of changes) when the project is shared online.
+- `QUIET-KITCHEN`: waits for a pull request's checks, fixes failures, then asks you once: merge, a clever twist, or don't merge.
 - `NO-SECRETS`: keeps passwords and personal data out of anything it records or sends.
 
 ### Writing and documents
@@ -95,7 +96,7 @@ These rules make answers and documents easy to scan.
 - `PLAIN-FIRST`: starts with what changed and why, in plain English.
 - `ISO`: writes replies in plain language as defined by ISO 24495-1:2023.
 - `SHORT-SCROLL`: keeps narrative paragraphs to 2 lines (~35 words) with blank lines between blocks.
-- `POSTCARD-PEN-PAL`: keeps each chat reply to about 200 words, says in bold whether to do each unfinished item, and ends with your next move.
+- `POSTCARD-PEN-PAL`: keeps each chat reply to about 200 words, puts decisions in a numbered yes/no table at the end, and finishes with your next move.
 - `NO-PIKE-WALL`: caps bullet groups at 5 with bold lead-ins, splitting larger sets with headers, tables, or cards.
 - `TABLES`: keeps tables compact (max 3 columns, or 4 for multi-vendor matrices).
 - `VISUAL-WRITING`: puts exact names in backticks and points to [`WRITING.md`](WRITING.md).

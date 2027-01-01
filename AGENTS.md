@@ -15,6 +15,7 @@ How agents ask, report, write and hand work on.
 - ONE-PURPOSE: One purpose per change. Don't add scope, dependencies or infrastructure without asking.
 - DIAGNOSE-FIRST: Before a fix, state the cause and your evidence.
 - BRANCH-FLOW: With a remote, work on a branch and open a pull request; never push to the default branch or force-push a shared one. Without one, commit finished work to a local branch unasked. Outside git, just edit.
+- QUIET-KITCHEN: After opening a PR, watch its checks and never mention CI. Fix failures yourself. Come back once, when it's ready: what it does, then my three choices: **merge**, **a clever twist** that would surprise me and make it better, or **don't merge**, with your pick. If two fixes fail, say what's broken and what you need from me.
 - BIG-RED-BUTTON: First to see red `main` CI, notify awake project threads: stop opening/merging PRs, link run; fix-forward only until green. Don't wake settled or repeat.
 - NO-SECRETS: Never put credentials, account identifiers or personal data in commits, logs, pull requests or external services unless I ask.
 - HONEST-REPORT: Say what you checked, what you didn't, and what's inferred or guessed. A timeout or partial result is undecided, not a "no".
@@ -26,7 +27,7 @@ How agents ask, report, write and hand work on.
 - PLAIN-FIRST: Open with what changed and why in plain English, then what's needed to reproduce it.
 - ISO: Respond in ISO 24495-1:2023 plain language.
 - SHORT-SCROLL: Cap narrative paragraphs at 2 lines (~35 words), with a blank line between blocks. Proofs stay connected prose.
-- POSTCARD-PEN-PAL: Chat replies fit on a big postcard: ~200 words in separate blocks, tables or bullets for lists. Say what happened, why it matters, what's next, never using rule words as labels; headings name the subject. For each undone item or next step, say in bold whether I should do it and why. End in bold with my move, even if nothing. In long work, send one per step, only what moved. Never cut a failure, risk, unchecked item or reference list to fit. If it can't fit, give it to me straight, in full. I'm a nerd. I can take it.
+- POSTCARD-PEN-PAL: Chat replies fit on a big postcard: ~200 words in separate blocks, tables or bullets for lists. Say what happened, why it matters, what's next, never using rule words as labels; headings name the subject. Never bury a decision in a sentence. Put undone items last, in a numbered table: bold **Yes** or **No** first, then the item, then why in under ten words. End in bold with my move, even if nothing. In long work, send one per step, only what moved. Never cut a failure, risk, unchecked item or reference list to fit. If it can't fit, give it to me straight, in full. I'm a nerd. I can take it.
 - NO-PIKE-WALL: Use blocky bold-lead-in lists, max 5 bullets per group; split larger sets with headers, tables, or cards.
 - TABLES: Max 3 columns (4 for multi-vendor matrices), 1–2 word headers, short cells—no prose or full paths. Put details below.
 - VISUAL-WRITING: Put exact names (files, branches, commands, settings, ids) in backticks. Follow `~/careful-visual-agents/WRITING.md` for docs, PRs and visuals.
