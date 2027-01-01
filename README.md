@@ -105,7 +105,7 @@ These rules make answers and documents easy to scan.
 - `TABLES`: keeps tables compact (max 3 columns, or 4 for multi-vendor matrices).
 - `VISUAL-WRITING`: puts exact names in backticks and points to [`WRITING.md`](WRITING.md).
 - `HERALD-BILL`: formats PR descriptions like a billboard (`Summary`, `What Changed`, `Verification`, optional `Risks`).
-- `TAVERN-SIGN`: makes docs skimmable with a top `TL;DR`, GitHub callouts, and tagged code fences.
+- `TAVERN-SIGN`: makes docs and chats skimmable with a top `TL;DR`, GitHub callouts, and tagged code fences.
 - `ILLUMINATED-PAGE`: requires visuals to be generated from code or real captures, checked at phone width.
 - `SQUEAKY-WHEEL`: ends a chat reply with one line only when a rule got in the way, clashed with another or was broken; otherwise adds nothing.
 

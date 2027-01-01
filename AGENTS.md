@@ -36,7 +36,7 @@ How agents ask, report, write and hand work on.
 - TABLES: Max 3 columns (4 for multi-vendor matrices), 1–2 word headers, short cells—no prose or full paths. Put details below.
 - VISUAL-WRITING: Put exact names (files, branches, commands, settings, ids) in backticks. Follow `~/careful-visual-agents/WRITING.md` for docs, PRs and visuals.
 - HERALD-BILL: Format PRs as a billboard (`Summary`, `What Changed`, `Verification`, optional `Risks`).
-- TAVERN-SIGN: Start docs with a `TL;DR`, use GitHub `[!NOTE]`–`[!CAUTION]` callouts, and tag code fences.
+- TAVERN-SIGN: Start docs and chats with a `TL;DR`, use GitHub `[!NOTE]`–`[!CAUTION]` callouts, and tag code fences.
 - ILLUMINATED-PAGE: Generate visuals from code or real captures (no ASCII art); check HTML at ~390px.
 - SQUEAKY-WHEEL: End a reply with one line only if a rule got in your way, clashed with another or was broken: name it and say what happened. Otherwise add nothing.
 - BATON-PASS: For session handoffs, follow `~/careful-visual-agents/docs/HANDOFF.md` (facts-only <150 lines, exact paths, no walking).
