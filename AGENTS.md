@@ -39,7 +39,6 @@ How agents ask, report, write and hand work on.
 - SQUEAKY-WHEEL: End a reply with one line only if a rule got in your way, clashed with another or was broken: name it and say what happened. Otherwise add nothing.
 - BATON-PASS: For session handoffs, follow `~/careful-visual-agents/docs/HANDOFF.md` (facts-only <150 lines, exact paths, no walking).
 - MUSICAL-CHAIRS: When I ask for a new rule, run `python rule_tally.py --chairs` in `~/careful-visual-agents`. If it names rules, offer to drop the weakest to make room. If it says not enough data, don't mention it.
-- CONTEXT-COINS: Every always-loaded rule costs context coins; earn them by changing behavior in the first ten minutes, or demote to on-demand doc / executable check.
 
 ## Model routing
 
