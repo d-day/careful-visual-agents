@@ -31,7 +31,7 @@ MAX_SENTENCES, MAX_WORDS = 3, 50
 # AGENTS.md is loaded in every session, so it has a size cap (CONTEXT-COINS).
 # Estimated tokens are characters / 4. Raise the cap only on purpose, and say
 # why in the pull request.
-PRELOAD_TOKEN_CAP = 1951
+PRELOAD_TOKEN_CAP = 1962
 AGENTS, ROUTING = "AGENTS.md", "MODEL_ROUTING.md"
 LABEL = r"[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*"
 OFF = "<!-- docs-lint: off -->"

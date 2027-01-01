@@ -96,7 +96,7 @@ These rules make answers and documents easy to scan.
 - `PLAIN-FIRST`: starts with what changed and why, in plain English.
 - `ISO`: writes replies in plain language as defined by ISO 24495-1:2023.
 - `SHORT-SCROLL`: keeps narrative paragraphs to 2 lines (~35 words) with blank lines between blocks.
-- `POSTCARD-PEN-PAL`: keeps each chat reply to about 200 words, and always ends with your next move and a numbered yes/no table of every decision.
+- `POSTCARD-PEN-PAL`: keeps each chat reply to about 200 words, and always ends with your next move and a numbered yes/no table of every decision. Your "go" approves every yes.
 - `NO-PIKE-WALL`: caps bullet groups at 5 with bold lead-ins, splitting larger sets with headers, tables, or cards.
 - `TABLES`: keeps tables compact (max 3 columns, or 4 for multi-vendor matrices).
 - `VISUAL-WRITING`: puts exact names in backticks and points to [`WRITING.md`](WRITING.md).
