@@ -57,9 +57,19 @@ python rule_tally.py ~/transcripts/claude ~/transcripts/other
 RULE_TALLY_PATHS=~/a:~/b python rule_tally.py
 ```
 
+In Claude and Codex transcripts, only text the agent wrote counts.
+Loaded rules, prompts, tool calls and tool output are ignored.
+
+Files in any other format are counted whole.
+A reply copied into a second transcript still counts once.
+
 Only labels defined in `AGENTS.md` are counted by default.
 That keeps unrelated hyphenated capitals out of the numbers.
 Point `--agents` at another file to count a different rule set.
+
+Repeat `--agents` to count several rule files together.
+
+Only hyphenated labels count, so `CANARY`, `ISO` and `TABLES` do not.
 
 ## The page
 
@@ -109,7 +119,7 @@ That page header then shows the tally as off.
 
 ## What is stored
 
-Each tally row is one rule in one scanned file.
+Each tally row is one rule in one scanned file on one day.
 Rows are appended as JSON lines, one row per line.
 Transcript text itself is never stored, only counts and metadata.
 
@@ -117,7 +127,7 @@ Transcript text itself is never stored, only counts and metadata.
 |---|---|---|
 | rule | label cited | COST-GUARD |
 | count | citations found | 3 |
-| date | scan date | 2026-12-30 |
+| date | date written | 2026-12-30 |
 | outcome | cited or changed | cited |
 | model | if named | opus |
 | repo | if named | /work/repo |
@@ -125,11 +135,11 @@ Transcript text itself is never stored, only counts and metadata.
 
 Model and repo appear only when a counted line names them.
 Unknown stays absent, never guessed.
-Date is the scan date, not the citation date.
+Date is the message's own date, or the scan date when it has none.
 
 ## Cited is not changed
 
-A citation means the label appeared in a transcript.
+A citation means an agent wrote the label.
 It does not prove the rule changed any decision.
 Agents also cite rules while discussing the rules themselves.
 
@@ -140,6 +150,8 @@ Ingest that file to record those as a separate outcome.
 ```text
 python rule_tally.py --rule-log ~/agent-rule-log.md
 ```
+
+Each log line is counted once, however often you run it.
 
 Read the two outcomes side by side, never merged.
 High cited and low changed suggests ceremony, not effect.

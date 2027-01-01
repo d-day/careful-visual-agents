@@ -125,6 +125,96 @@ class ScanTests(unittest.TestCase):
             self.assertEqual(totals[("COST-GUARD", "changed")], 1)
 
 
+class AgentTextTests(unittest.TestCase):
+    """Only what an agent wrote counts in Claude and Codex transcripts."""
+
+    def scan_lines(self, records, tail=""):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "t.jsonl")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("".join(json.dumps(r) + "\n" for r in records) + tail)
+            rows, state = rule_tally.scan([path], today="2027-01-01")
+            return [(r["rule"], r["count"], r["date"]) for r in rows], state[path]
+
+    def test_claude_counts_only_assistant_text(self):
+        ts = "2026-12-30T10:00:00Z"
+        rows, _ = self.scan_lines([
+            {"type": "user", "timestamp": ts, "message": {
+                "role": "user", "content": "- COST-GUARD: rule text"}},
+            {"type": "attachment", "timestamp": ts, "text": "COST-GUARD"},
+            {"type": "user", "timestamp": ts, "message": {
+                "role": "user", "content": [
+                    {"type": "tool_result", "content": "COST-GUARD"}]}},
+            {"type": "assistant", "timestamp": ts, "message": {
+                "role": "assistant", "content": [
+                    {"type": "thinking", "thinking": "COST-GUARD"},
+                    {"type": "tool_use", "input": {"command": "COST-GUARD"}},
+                    {"type": "text", "text": "HONEST-TESTS applied"}]}}])
+        self.assertEqual(rows, [("HONEST-TESTS", 1, "2026-12-30")])
+
+    def test_codex_counts_only_assistant_text(self):
+        def item(role, kind, text):
+            return {"type": "response_item", "timestamp": "2026-12-29T01:00:00Z",
+                    "payload": {"type": "message", "role": role,
+                                "content": [{"type": kind, "text": text}]}}
+        rows, _ = self.scan_lines([
+            item("developer", "input_text", "- COST-GUARD: rule text"),
+            item("user", "input_text", "COST-GUARD"),
+            {"type": "event_msg", "payload": {"message": "HONEST-TESTS"}},
+            item("assistant", "output_text", "HONEST-TESTS applied")])
+        self.assertEqual(rows, [("HONEST-TESTS", 1, "2026-12-29")])
+
+    def test_unfinished_last_line_waits_for_the_next_scan(self):
+        rec = json.dumps({"type": "assistant", "message": {
+            "role": "assistant", "content": "COST-GUARD"}})
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "t.jsonl")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(rec[:-5])
+            rows, state = rule_tally.scan([path])
+            self.assertEqual(rows, [])
+            with open(path, "a", encoding="utf-8") as f:
+                f.write(rec[-5:] + "\n")
+            rows, _state = rule_tally.scan([path], state=state)
+            self.assertEqual([r["count"] for r in rows], [1])
+
+    def test_reply_copied_to_another_file_counts_once(self):
+        rec = json.dumps({"type": "assistant", "timestamp": "2026-12-30T10:00:00Z",
+                          "message": {"role": "assistant", "content": "COST-GUARD"}})
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("a.jsonl", "b.jsonl"):
+                with open(os.path.join(d, name), "w", encoding="utf-8") as f:
+                    f.write(rec + "\n")
+            rows, state = rule_tally.scan([d])
+            self.assertEqual(sum(r["count"] for r in rows), 1)
+            with open(os.path.join(d, "c.jsonl"), "w", encoding="utf-8") as f:
+                f.write(rec + "\n")
+            rows, _state = rule_tally.scan([d], state=state)
+            self.assertEqual(rows, [])
+
+    def test_rule_log_is_not_counted_twice(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "log.md")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("2026-12-30 repo COST-GUARD: asked first\n")
+            state = {}
+            rows = rule_tally.rule_log_rows(path, today="2027-01-01", state=state)
+            self.assertEqual([(r["count"], r["date"]) for r in rows],
+                             [(1, "2026-12-30")])
+            self.assertEqual(rule_tally.rule_log_rows(path, state=state), [])
+
+    def test_known_labels_from_several_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = os.path.join(d, "a.md"), os.path.join(d, "b.md")
+            with open(a, "w", encoding="utf-8") as f:
+                f.write("- COST-GUARD: x\n")
+            with open(b, "w", encoding="utf-8") as f:
+                f.write("- **BLOB-DIET:** y\n")
+            self.assertEqual(rule_tally.load_known([a, b, d + "/none.md"]),
+                             {"COST-GUARD", "BLOB-DIET"})
+            self.assertIsNone(rule_tally.load_known([d + "/none.md"]))
+
+
 class HtmlTests(unittest.TestCase):
     NOW = datetime.datetime(2026, 12, 31, 2, 28,
                             tzinfo=datetime.timezone.utc)
