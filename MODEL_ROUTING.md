@@ -34,8 +34,8 @@ These are plain meanings for words the rules use, in the order they first appear
 Each rule has the same name as its short form in `AGENTS.md`.\
 The short form is what every session loads, and the long form here is for planning and review.
 
-- `WIZARD-IS-A-JOB`: Tiers state intent, not models.\
-  Even the top tier is a job description, not a name; when models rotate, update the matrix snapshot, not the rules.
+A tier is a job description, not a model name. When models change, update the matrix snapshot, not the rules.
+
 - `HANDS-OFF-HAMMER`: Stewards delegate as much as they can to Smiths, who delegate further to Squires, subject to GRADED-OR-GROUNDED.\
   GRADED-OR-GROUNDED trivial edits excepted (≤3 files, ≤60 lines); ungraded volume does not delegate.\
   The Steward's job is decomposition, judgment, review, integration — not volume work.
@@ -46,7 +46,5 @@ The short form is what every session loads, and the long form here is for planni
 - `FOREIGN-COURT`: Reviewer from a different vendor column than the Smith who built it, when practical.
 - `STEWARDS-ARE-SMARTER`: Final judgment never delegates.\
   Wizards advise, Stewards decide; synthesis and verdict stay with the Steward.
-- `TWO-DOWN-ONE-UP`: Delegate down twice (Steward → Smith → Squire), up once (Steward → Wizard).\
-  Depth two, deliberately; most systems stop at one.
 - `DIAL-NOT-DEFAULT`: Effort is a dial, not a default: Squires low, Smiths medium, Stewards high only for judgment.\
   Raising effort above tier default needs a stated reason.
