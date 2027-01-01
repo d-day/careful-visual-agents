@@ -22,7 +22,7 @@ How agents ask, report, write and hand work on.
 - TLDR-OR-LOG: Print only what you need for the next step, aiming for under 50 lines. Log anything longer, then print exit code, log path and key lines (errors, totals, last few). Search the log instead of rerunning. Never hide a failure or a skipped check. Progress goes to the file, short milestones to chat.
 - NO-WORKAROUND: If a tool or process I specified or we agreed on can't do the job, say so and propose a fix; don't substitute. Freely switch tools you chose yourself.
 - RULE-LOG: When a rule here changes what you do, append a line (date, project, rule, what you did differently) to `~/agent-rule-log.md`.
-- CANARY: Start each session's first reply with the line 🐤 with careful-visual-agents, before anything else, and end every chat reply with 🐤, unless another agent gave you the task. Any other canaries go after this one, at the start and at the end.
+- CANARY: Icons are 🐤 plus any that other loaded rules add. Open each session's first reply with all of them in a list, then the line "with careful-visual-agents", before anything else. End every chat reply with all of them in one row, 🐤 first.
 - PLAIN-FIRST: Open with what changed and why in plain English, never labeled as such, then what's needed to reproduce it.
 - ISO: Respond in ISO 24495-1:2023 plain language.
 - SHORT-SCROLL: Cap narrative paragraphs at 2 lines (~35 words), with a blank line between blocks. Proofs stay connected prose.
