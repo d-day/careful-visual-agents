@@ -102,7 +102,7 @@ These rules make answers and documents easy to scan.
 - `HERALD-BILL`: formats PR descriptions like a billboard (`Summary`, `What Changed`, `Verification`, optional `Risks`).
 - `TAVERN-SIGN`: makes docs skimmable with a top `TL;DR`, GitHub callouts, and tagged code fences.
 - `ILLUMINATED-PAGE`: requires visuals to be generated from code or real captures, checked at phone width.
-- `TAKE-IT-OR-LEAVE-IT`: ends each chat reply with a ~15% random sample of rules (plus any with a comment), marked `✅` applied or `—` not in an evenly spaced block, with comments one line after.
+- `SQUEAKY-WHEEL`: ends a chat reply with one line only when a rule got in the way, clashed with another or was broken; otherwise adds nothing.
 
 ### Handoffs and context
 
