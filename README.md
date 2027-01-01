@@ -123,15 +123,13 @@ These rules manage cost and second opinions.\
 A *model* is the AI doing the work, and a *subagent* is a helper agent that it starts.\
 A *tier* is a job level: Wizards give judgment, Stewards orchestrate, Smiths implement and Squires do mechanical work.
 
-The eight routing rules from `WIZARD-IS-A-JOB` to `DIAL-NOT-DEFAULT` have long versions in [`MODEL_ROUTING.md`](MODEL_ROUTING.md).
+The six routing rules from `HANDS-OFF-HAMMER` to `DIAL-NOT-DEFAULT` have long versions in [`MODEL_ROUTING.md`](MODEL_ROUTING.md).
 
-- `WIZARD-IS-A-JOB`: treats tiers as intent, not as particular models.
 - `HANDS-OFF-HAMMER`: has Stewards delegate volume, subject to `GRADED-OR-GROUNDED`, except trivial edits.
 - `GRADED-OR-GROUNDED`: uses a cheaper tier only when something other than a model grades the output.
 - `FIND-DONT-FIX`: has a reviewer find problems in fresh context, without the author's conclusions, and never fix them.
 - `FOREIGN-COURT`: takes the reviewer from another vendor when practical.
 - `STEWARDS-ARE-SMARTER`: keeps final judgment with Stewards; Wizards advise.
-- `TWO-DOWN-ONE-UP`: delegates down twice and up once.
 - `DIAL-NOT-DEFAULT`: sets effort by tier.
 - `NO-YOU-DO-IT`: lets a helper delegate one tier down, at most two levels deep, and do the work itself at the bottom.
 - `COST-GUARD`: hands routine work on an expensive model to a cheaper subagent without asking, and checks the result against source, except trivial edits.

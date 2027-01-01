@@ -53,13 +53,11 @@ Tiers:
 
 Rules:
 
-- WIZARD-IS-A-JOB: Tiers are intent, not models.
 - HANDS-OFF-HAMMER: Stewards delegate volume, subject to GRADED-OR-GROUNDED; trivial edits excepted (≤3 files, ≤60 lines).
 - GRADED-OR-GROUNDED: Cheaper tier only when non-model grades output (tests, hash-pin, mutation gate, dashboard).
 - FIND-DONT-FIX: Reviewer finds, never fixes; fresh context, no author's conclusions.
 - FOREIGN-COURT: Reviewer from another vendor when practical.
 - STEWARDS-ARE-SMARTER: Final judgment never delegates; Wizards advise, Stewards decide.
-- TWO-DOWN-ONE-UP: Delegate down twice, up once.
 - DIAL-NOT-DEFAULT: Effort follows tier: Squires low, Smiths medium, Stewards high only for judgment.
 
 Long versions: `~/careful-visual-agents/MODEL_ROUTING.md`.
