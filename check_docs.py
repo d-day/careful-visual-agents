@@ -28,7 +28,7 @@ import re
 import sys
 
 MAX_SENTENCES, MAX_WORDS = 3, 50
-# AGENTS.md is loaded in every session, so it has a size cap (CONTEXT-COINS).
+# AGENTS.md is loaded in every session, so it has a size cap.
 # Estimated tokens are characters / 4. Raise the cap only on purpose, and say
 # why in the pull request.
 PRELOAD_TOKEN_CAP = 2104
@@ -155,7 +155,7 @@ def budget_warnings(agents, cap=None):
     if n <= cap:
         return []
     return [(1, f"preload is about {n} tokens (characters / 4), over the cap of {cap}; "
-                f"cut words or move detail to an on-demand file (CONTEXT-COINS)")]
+                f"cut words or move detail to an on-demand file")]
 
 
 def section(text, title):

@@ -114,7 +114,6 @@ These rules keep a new session on track and keep the always-loaded rules cheap.\
 
 - `BATON-PASS`: starts a continued session from a short, factual brief instead of exploring again.
 - `MUSICAL-CHAIRS`: offers to drop a rule that does little when you add one, once there is enough data to tell.
-- `CONTEXT-COINS`: keeps a rule loaded only if it changes behavior in the first ten minutes.
 
 ### Model routing
 

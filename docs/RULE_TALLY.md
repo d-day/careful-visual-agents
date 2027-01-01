@@ -10,7 +10,7 @@ That absence is the point: measurement must not tax the measured.
 
 ## Why count citations
 
-CONTEXT-COINS says every always-loaded rule must earn its place.
+Every always-loaded rule costs tokens, so it must earn its place.
 Until now, earning was judged from memory and impressions.
 Citation counts give that judgment a measured input.
 
@@ -89,7 +89,7 @@ The header shows when the page was generated.
 It also shows whether the tally is on or off.
 
 Rules defined but never seen are listed at the bottom.
-Those zero-count rules are the CONTEXT-COINS candidates.
+Those zero-count rules are the first candidates to drop.
 
 An empty tally renders an honest empty state.
 The page never shows illustrative numbers.
@@ -188,7 +188,7 @@ Compare counts across harnesses only with that caveat attached.
 
 Counts also reward talkative sessions over quiet ones.
 One long rules discussion can outscore a month of steady use.
-Treat the tally as evidence for CONTEXT-COINS, not a verdict.
+Treat the tally as evidence, not a verdict.
 
 ## Reading the tally
 
