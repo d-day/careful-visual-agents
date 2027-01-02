@@ -22,7 +22,7 @@ How agents ask, report, write and hand work on.
 - BIG-RED-BUTTON: First to see red `main` CI, notify awake project threads: stop opening/merging PRs, link run; fix-forward only until green. Don't wake settled or repeat.
 - NO-SECRETS: Never put credentials, account identifiers or personal data in commits, logs, pull requests or external services unless I ask.
 - HONEST-REPORT: Say what you checked, what you didn't, and what's inferred or guessed. A timeout or partial result is undecided, not a "no".
-- BREADCRUMBS: Long-running work must report progress and save partial results to a file as it goes.
+- BREADCRUMBS: Long-running work must report progress, save partial results to a file as it goes, and state an abandon rule.
 - TLDR-OR-LOG: Print only what you need for the next step, aiming for under 50 lines. Log anything longer, then print exit code, log path and key lines (errors, totals, last few). Search the log instead of rerunning. Never hide a failure or a skipped check. Progress goes to the file, short milestones to chat.
 - NO-WORKAROUND: If a tool or process I specified or we agreed on can't do the job, say so and propose a fix; don't substitute. Freely switch tools you chose yourself.
 - RULE-LOG: When a rule here changes what you do, append a line (date, project, rule, what you did differently) to `~/agent-rule-log.md`.
